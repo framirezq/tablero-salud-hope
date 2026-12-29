@@ -45,8 +45,19 @@ for f in leer("series_nacionales.csv"):
     s = series.setdefault(f["indicador"], {"n": f["indicador"], "u": f["unidad"], "v": []})
     s["v"].append([int(f["anio"]), float(f["tasa"]), f["preliminar"] == "1"])
 
+humanitario = []
+for f in leer("humanitario.csv"):
+    v = {k: float(x) for k, x in f.items() if k not in ("divipola", "nombre")}
+    if not (0 <= v["pin_pct_2026"] <= 100 and 0 <= v["pin_pct_2025"] <= 100
+            and 1 <= v["severidad_final_2026"] <= 5 and 1 <= v["severidad_salud_2026"] <= 5):
+        raise SystemExit(f"humanitario.csv: valor fuera de rango en {f['nombre']}")
+    humanitario.append({"c": f["divipola"], "n": f["nombre"], **v})
+if [h["c"] for h in humanitario[:len(codigos)]] != codigos:
+    raise SystemExit("humanitario.csv: los municipios no coinciden con municipios.csv")
+
 datos = {"municipios": [{"c": m["divipola"], "n": m["municipio"], "d": m["departamento"]} for m in municipios],
-         "problemas": problemas, "series": list(series.values())}
+         "problemas": problemas, "series": list(series.values()),
+         "humanitario": humanitario}
 (RAIZ / "docs" / "datos.js").write_text(
     "window.DATOS = " + json.dumps(datos, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
 print(f"Listo: {len(problemas)} problemas, {len(municipios)} municipios")

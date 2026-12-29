@@ -631,42 +631,42 @@ window.DATOS = {
    "v": [
     [
      2018,
-     89.8,
+     90.9,
      false
     ],
     [
      2019,
-     250.1,
+     252.8,
      false
     ],
     [
      2020,
-     151.4,
+     153.1,
      false
     ],
     [
      2021,
-     96.1,
+     97.9,
      false
     ],
     [
      2022,
-     126.8,
+     129.3,
      false
     ],
     [
      2023,
-     242.3,
+     245.6,
      false
     ],
     [
      2024,
-     587.8,
+     593.4,
      false
     ],
     [
      2025,
-     226.7,
+     229.1,
      true
     ]
    ]
@@ -716,6 +716,138 @@ window.DATOS = {
      true
     ]
    ]
+  }
+ ],
+ "humanitario": [
+  {
+   "c": "81794",
+   "n": "Tame",
+   "pin_2026": 19767.0,
+   "pin_pct_2025": 30.0,
+   "pin_pct_2026": 35.8,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 5.0,
+   "desplazamiento_tasa_2024": 5817.0
+  },
+  {
+   "c": "81591",
+   "n": "Puerto Rondón",
+   "pin_2026": 4136.0,
+   "pin_pct_2025": 25.5,
+   "pin_pct_2026": 77.3,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 4.0,
+   "desplazamiento_tasa_2024": 12904.0
+  },
+  {
+   "c": "81065",
+   "n": "Arauquita",
+   "pin_2026": 29369.0,
+   "pin_pct_2025": 45.2,
+   "pin_pct_2026": 45.3,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 5.0,
+   "desplazamiento_tasa_2024": 2742.0
+  },
+  {
+   "c": "19455",
+   "n": "Miranda",
+   "pin_2026": 15704.0,
+   "pin_pct_2025": 40.3,
+   "pin_pct_2026": 45.6,
+   "severidad_final_2026": 3.0,
+   "severidad_salud_2026": 4.0,
+   "desplazamiento_tasa_2024": 1443.0
+  },
+  {
+   "c": "19845",
+   "n": "Villa Rica",
+   "pin_2026": 0.0,
+   "pin_pct_2025": 11.1,
+   "pin_pct_2026": 0.0,
+   "severidad_final_2026": 2.0,
+   "severidad_salud_2026": 2.0,
+   "desplazamiento_tasa_2024": 816.0
+  },
+  {
+   "c": "19573",
+   "n": "Puerto Tejada",
+   "pin_2026": 11725.0,
+   "pin_pct_2025": 15.0,
+   "pin_pct_2026": 25.8,
+   "severidad_final_2026": 3.0,
+   "severidad_salud_2026": 3.0,
+   "desplazamiento_tasa_2024": 584.0
+  },
+  {
+   "c": "19698",
+   "n": "Santander de Quilichao",
+   "pin_2026": 24039.0,
+   "pin_pct_2025": 14.1,
+   "pin_pct_2026": 20.0,
+   "severidad_final_2026": 3.0,
+   "severidad_salud_2026": 3.0,
+   "desplazamiento_tasa_2024": 788.0
+  },
+  {
+   "c": "52612",
+   "n": "Ricaurte",
+   "pin_2026": 12729.0,
+   "pin_pct_2025": 32.6,
+   "pin_pct_2026": 61.1,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 4.0,
+   "desplazamiento_tasa_2024": 3249.0
+  },
+  {
+   "c": "52835",
+   "n": "Tumaco",
+   "pin_2026": 205795.0,
+   "pin_pct_2025": 32.6,
+   "pin_pct_2026": 76.4,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 5.0,
+   "desplazamiento_tasa_2024": 2289.0
+  },
+  {
+   "c": "81000",
+   "n": "Arauca",
+   "pin_2026": 124761.0,
+   "pin_pct_2025": 33.9,
+   "pin_pct_2026": 38.6,
+   "severidad_final_2026": 4.0,
+   "severidad_salud_2026": 5.0,
+   "desplazamiento_tasa_2024": 2766.0
+  },
+  {
+   "c": "19000",
+   "n": "Cauca",
+   "pin_2026": 623201.0,
+   "pin_pct_2025": 28.8,
+   "pin_pct_2026": 38.8,
+   "severidad_final_2026": 3.4,
+   "severidad_salud_2026": 3.5,
+   "desplazamiento_tasa_2024": 1665.0
+  },
+  {
+   "c": "52000",
+   "n": "Nariño",
+   "pin_2026": 566546.0,
+   "pin_pct_2025": 25.1,
+   "pin_pct_2026": 32.8,
+   "severidad_final_2026": 2.9,
+   "severidad_salud_2026": 3.6,
+   "desplazamiento_tasa_2024": 1348.0
+  },
+  {
+   "c": "00000",
+   "n": "Colombia",
+   "pin_2026": 8141887.0,
+   "pin_pct_2025": 17.0,
+   "pin_pct_2026": 15.2,
+   "severidad_final_2026": 2.5,
+   "severidad_salud_2026": 2.8,
+   "desplazamiento_tasa_2024": 414.0
   }
  ]
 };

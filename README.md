@@ -20,21 +20,24 @@ El sitio de Pages es público en internet, y el repositorio también si se crea 
 |---|---|
 | `datos/municipios.csv` | DIVIPOLA, municipio y departamento |
 | `datos/puntaje_a_2024.csv` | Puntaje A (0–10), una columna por DIVIPOLA; `pocos_casos` = 1 si refleja sobre todo la tasa departamental |
+| `datos/humanitario.csv` | PiN y severidad (OCHA, JIAF) y tasa de desplazamiento (RUV) |
 | `datos/series_nacionales.csv` | Tasas nacionales; `preliminar` = 1 si el año no está cerrado |
 
 ## Qué no se publica aquí
 
 - Microdatos, conteos municipales de casos o muertes (los conteos de 1 a 4 se suprimen por la Ley 1581 de 2012).
 - Entrevistas, guías y matrices internas de proyectos.
-- Ataques a la misión médica, acceso humanitario y presencia de organizaciones por municipio.
+- Ataques a la misión médica, acceso humanitario, víctimas de minas y presencia de organizaciones por municipio.
 
 ## Método y límites
 
 - Puntaje A: tasa 2024 suavizada (bayesiano empírico de Marshall hacia el departamento), convertida en deciles entre municipios con tasa mayor que 0. Cero significa tasa 0.
 - **Sesgo declarado:** esa combinación se eligió entre nueve por dar el puntaje promedio más alto en los municipios foco. Se aplica igual a todos los problemas y municipios.
 - El puntaje A no es la prioridad: faltan gravedad (B), efectividad (C) y PEARL, que asigna el equipo técnico.
-- La serie de dengue usa el evento 210, sin dengue grave (220).
+- La serie de dengue suma dengue (210) y dengue grave (220).
+- PiN, severidad y desplazamiento son contexto y no entran en el puntaje A. Villa Rica tiene PiN 0 en el plan 2026; no significa ausencia de necesidades.
+- El PiN nacional de 2026 incluye 1,2 millones de personas por el terremoto de agosto de 2026.
 
 ## Fuentes
 
-INS (SIVIGILA, microdatos 2018–2025; cortes del 14 y 15 de diciembre de 2026) y DANE (proyecciones de población, actualización de julio de 2025; estadísticas vitales).
+INS (SIVIGILA, microdatos 2018–2025; cortes del 14 y 15 de diciembre de 2026) y DANE (proyecciones de población, actualización de julio de 2025; estadísticas vitales). OCHA y Equipo Humanitario de País (JIAF 2025 y 2026 revisado, vía HDX). Unidad para las Víctimas (RUV).

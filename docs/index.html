@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tablero de vigilancia en salud</title>
-<meta name="claude:search" content="Tablero de salud pública de Colombia. Muestra en un mapa de calor la magnitud de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, con filtros por departamento y grupo, perfil por municipio y series nacionales de dengue y desnutrición aguda.">
+<meta name="claude:search" content="Tablero de salud pública de Colombia. Muestra en un mapa de calor la magnitud de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, con filtros por departamento y grupo, perfil por municipio, contexto humanitario (PiN, severidad y desplazamiento) y series nacionales de dengue y desnutrición aguda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170f16);--ink:light-dark(#1d1219,#f6ecf2);--mute:light-dark(#66545f,#bba8b3);--line:light-dark(#e2d8de,#3b2c37);--hue:light-dark(#7a1f4d,#ff9cc4);--soft:light-dark(#f7eef2,#23171f)}
@@ -43,6 +43,19 @@ select{font:16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:
 <div class="f" style="grid-template-columns:minmax(0,320px)"><label>Municipio<select id="mun"></select></label></div>
 <p id="res" class="t" aria-live="polite"></p><div id="bar"></div></section>
 <style>
+#hum{border-collapse:collapse;width:100%;min-width:820px;font-variant-numeric:tabular-nums}
+#hum th,#hum td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}#hum thead th{font-size:13px;line-height:1.25;vertical-align:bottom}
+#hum th:first-child,#hum td.w{text-align:left}#hum tr.r{background:var(--soft)}#hum .w{width:32%}
+#hum .w div{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center}#hum .w i{display:block;height:16px;background:var(--hue);border-radius:0 4px 4px 0}
+.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px;margin-top:20px}
+</style>
+<section id="humanitario"><h2>Tres de cada cuatro personas necesitan ayuda humanitaria en Puerto Rondón y Tumaco</h2>
+<p class="t">Personas con necesidades (PiN) y severidad de 1 a 5 según OCHA, plan 2026 revisado en octubre. Es contexto: no entra en el puntaje A.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Contexto humanitario por municipio"><table id="hum"></table></div>
+<div class="n"><p class="m">‡ Villa Rica quedó con PiN 0 en el plan 2026, con severidad final 2. No significa que no haya necesidades: en 2025 tenía 11,1 %.</p>
+<p class="m">El PiN de Colombia en 2026 incluye 1,2 millones de personas por el terremoto de agosto. El cambio frente a 2025 no muestra la tendencia del conflicto.</p>
+<p class="m">En departamentos y país, la severidad es un promedio ponderado. Desplazamiento: víctimas registradas en el RUV según lugar de ocurrencia.</p></div></section>
+<style>
 #ser{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
 .g{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--mute)}.g div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
 .g i{display:block;background:var(--hue);border-radius:4px 4px 0 0}.g .p{background:repeating-linear-gradient(135deg,var(--hue) 0 3px,var(--bg) 3px 7px);border:1px solid var(--hue)}
@@ -55,9 +68,9 @@ select{font:16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:
 <div><h3>Magnitud no es prioridad</h3><p>El puntaje A mide solo el tamaño del problema. La prioridad Hanlon también exige gravedad (B), efectividad de la intervención (C) y criterios PEARL, que asigna el equipo técnico.</p></div>
 <div><h3>El método favorece puntajes altos</h3><p>Se compararon nueve formas de calcular A y se eligió la de promedio más alto en estos nueve municipios: tasa suavizada y deciles. Se aplica igual a todos los problemas.</p></div>
 <div><h3>Depende de la notificación</h3><p>Los eventos de SIVIGILA son casos notificados: una tasa baja puede significar menos enfermedad o menos acceso a servicios y menos notificación.</p></div>
-<div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Parto no institucional se mide por municipio de ocurrencia. La serie de dengue no incluye dengue grave.</p></div>
+<div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Parto no institucional se mide por municipio de ocurrencia. Dengue suma dengue y dengue grave.</p></div>
 </div></section>
-<footer class="m"><p>Fuentes: INS, SIVIGILA (cortes del 14 y 15 de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
+<footer class="m"><p>Fuentes: INS, SIVIGILA (cortes del 14 y 15 de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales; OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
 <script src="datos.js"></script>
 <script>{
 const D=window.DATOS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,u=a=>[...new Set(a)],nom=p=>e(p.n)+(p.pocos?' †':'');
@@ -72,7 +85,10 @@ $('calor').innerHTML='<thead><tr><th class="name">Problema</th>'+c.map(i=>`<th s
 function perfil(){const i=+$('mun').value,m=D.municipios[i],s=D.problemas.filter(p=>p.a[i]>=8).sort((a,b)=>b.a[i]-a.a[i]||a.pocos-b.pocos);
 $('res').textContent=`${m.n} tiene ${s.length} de ${D.problemas.length} problemas con puntaje de 8 o más. Su promedio es ${n1(D.problemas.reduce((t,p)=>t+p.a[i],0)/D.problemas.length)}.`;
 $('bar').innerHTML=s.map(p=>`<div class="b"><span>${nom(p)}</span><i style="width:${p.a[i]*10}%"></i><b>${p.a[i]}</b></div>`).join('')}
+function hum(){const c=new Set(cols().map(i=>D.municipios[i].c)),ds=new Set(cols().map(i=>D.municipios[i].d)),es=x=>x.toLocaleString('es-CO',{useGrouping:'always'}),N=D.municipios.length,
+f=[...D.humanitario.slice(0,N).filter(h=>c.has(h.c)).sort((a,b)=>b.pin_pct_2026-a.pin_pct_2026),...D.humanitario.slice(N).filter(h=>ds.has(h.n)||h.n==='Colombia').map(h=>({...h,r:1}))];
+$('hum').innerHTML='<thead><tr>'+['Territorio','PiN 2026, % de la población','PiN 2025, %','PiN 2026, personas','Severidad final 2026','Severidad en salud 2026','Desplazamiento 2024 por 100.000 hab.'].map(t=>`<th scope="col">${t}</th>`).join('')+'</tr></thead><tbody>'+f.map(h=>`<tr class="${h.r?'r':''}"><th scope="row">${e(h.n)}${h.pin_2026===0?' ‡':''}</th><td class="w"><div><span><i style="width:${h.pin_pct_2026}%"></i></span><b>${n1(h.pin_pct_2026)} %</b></div></td><td>${n1(h.pin_pct_2025)}</td><td>${es(h.pin_2026)}</td><td>${h.r?n1(h.severidad_final_2026):h.severidad_final_2026}</td><td>${h.r?n1(h.severidad_salud_2026):h.severidad_salud_2026}</td><td>${es(h.desplazamiento_tasa_2024)}</td></tr>`).join('')+'</tbody>'}
 $('ser').innerHTML=D.series.map(s=>{const M=Math.max(...s.v.map(v=>v[1]));return`<div><h3>${e(s.n)}</h3><p class="m">Casos ${e(s.u)}</p><div class="g">${s.v.map(v=>`<div title="${v[0]}: ${n1(v[1])}${v[2]?' (preliminar)':''}">${Math.round(v[1])}<i class="${v[2]?'p':''}" style="height:${v[1]/M*88}%"></i></div>`).join('')}</div><div class="x">${s.v.map(v=>`<span>${v[0]}</span>`).join('')}</div></div>`}).join('');
-$('dep').onchange=()=>{orden();calor()};$('gru').onchange=$('ord').onchange=calor;$('mun').onchange=perfil;
-orden();calor();perfil();
+$('dep').onchange=()=>{orden();calor();hum()};$('gru').onchange=$('ord').onchange=calor;$('mun').onchange=perfil;
+orden();calor();perfil();hum();
 }</script></body></html>
