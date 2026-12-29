@@ -1,1 +1,40 @@
-# tablero-salud-hope
+# Tablero de vigilancia en salud pública
+
+Tablero estático con la magnitud (puntaje A del método Hanlon) de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, año 2024, y dos series nacionales 2018–2025. No es un producto oficial del INS, el DANE ni el Ministerio de Salud.
+
+## Publicarlo en GitHub Pages
+
+1. Crear un repositorio en GitHub y subir el contenido de esta carpeta.
+2. En el repositorio: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/docs`.
+3. GitHub muestra ahí mismo la dirección del tablero.
+
+El sitio de Pages es público en internet, y el repositorio también si se crea como público. Revise los datos antes de subirlos: el historial de Git conserva lo que se borre después.
+
+## Actualizar los datos
+
+1. Editar los CSV de `datos/`.
+2. Ejecutar `python construir.py`. Valida y regenera `docs/datos.js`; se detiene si algo no cumple.
+3. Subir los cambios.
+
+| Archivo | Contenido |
+|---|---|
+| `datos/municipios.csv` | DIVIPOLA, municipio y departamento |
+| `datos/puntaje_a_2024.csv` | Puntaje A (0–10), una columna por DIVIPOLA; `pocos_casos` = 1 si refleja sobre todo la tasa departamental |
+| `datos/series_nacionales.csv` | Tasas nacionales; `preliminar` = 1 si el año no está cerrado |
+
+## Qué no se publica aquí
+
+- Microdatos, conteos municipales de casos o muertes (los conteos de 1 a 4 se suprimen por la Ley 1581 de 2012).
+- Entrevistas, guías y matrices internas de proyectos.
+- Ataques a la misión médica, acceso humanitario y presencia de organizaciones por municipio.
+
+## Método y límites
+
+- Puntaje A: tasa 2024 suavizada (bayesiano empírico de Marshall hacia el departamento), convertida en deciles entre municipios con tasa mayor que 0. Cero significa tasa 0.
+- **Sesgo declarado:** esa combinación se eligió entre nueve por dar el puntaje promedio más alto en los municipios foco. Se aplica igual a todos los problemas y municipios.
+- El puntaje A no es la prioridad: faltan gravedad (B), efectividad (C) y PEARL, que asigna el equipo técnico.
+- La serie de dengue usa el evento 210, sin dengue grave (220).
+
+## Fuentes
+
+INS (SIVIGILA, microdatos 2018–2025; cortes del 14 y 15 de diciembre de 2026) y DANE (proyecciones de población, actualización de julio de 2025; estadísticas vitales).

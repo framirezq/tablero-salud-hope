@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de vigilancia en salud</title>
+<meta name="claude:search" content="Tablero de salud pública de Colombia. Muestra en un mapa de calor la magnitud de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, con filtros por departamento y grupo, perfil por municipio y series nacionales de dengue y desnutrición aguda.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170f16);--ink:light-dark(#1d1219,#f6ecf2);--mute:light-dark(#66545f,#bba8b3);--line:light-dark(#e2d8de,#3b2c37);--hue:light-dark(#7a1f4d,#ff9cc4);--soft:light-dark(#f7eef2,#23171f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:32px max(4vw,16px)}section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;line-height:1.08;margin-block:0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:30px}h3{font-size:21px}
+p{margin-block:0 14px}.t{max-width:70ch;margin-inline:0}.m{color:var(--mute);font-size:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+select{font:16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+:focus-visible{outline:3px solid var(--hue);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-block:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.scroll{overflow-x:auto}#calor{border-collapse:separate;border-spacing:2px;width:100%;min-width:860px;table-layout:fixed}
+#calor th{font-size:13px;font-weight:600;text-align:left;vertical-align:bottom;line-height:1.2;padding:4px}
+#calor thead th:not(:first-child){text-align:center}#calor .name{position:sticky;left:0;background:var(--bg);width:230px;font-size:14px}
+#calor td{text-align:center;height:30px;border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,var(--hue) calc(var(--a)*10%),var(--bg))}
+#calor td.h{color:var(--bg)}#calor td.z{box-shadow:inset 0 0 0 1px var(--line)}
+.esc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.esc i{width:160px;height:12px;border-radius:3px;background:linear-gradient(90deg in oklab,var(--bg),var(--hue));border:1px solid var(--line)}
+@media(max-width:600px){#calor .name{width:36vw;font-size:13px}}
+</style>
+<header>
+<h1>Tablero de vigilancia en salud: 36 problemas en 9 municipios</h1>
+<p class="t">Magnitud de cada problema en 2024, de 0 a 10, frente a los demás municipios del país. Un 10 ubica al municipio entre el 10 % con las tasas más altas, contando solo los que tienen tasa mayor que 0.</p>
+<div class="f"><label>Departamento<select id="dep"></select></label><label>Grupo de problemas<select id="gru"></select></label><label>Ordenar por<select id="ord"></select></label></div>
+<div class="esc"><span>0</span><i></i><span>10</span><span class="m">Puntaje A de Hanlon. † Pocos casos: refleja sobre todo la tasa del departamento.</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Puntajes por problema y municipio"><table id="calor"></table></div>
+</header>
+<style>
+#perfil{background:var(--soft)}#bar{display:grid;gap:8px;margin-top:16px}
+.b{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:15px}.b i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--hue)}.b b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.b{grid-template-columns:minmax(0,1fr) 32vw 24px}}
+</style>
+<section id="perfil"><h2>Perfil de un municipio</h2>
+<div class="f" style="grid-template-columns:minmax(0,320px)"><label>Municipio<select id="mun"></select></label></div>
+<p id="res" class="t" aria-live="polite"></p><div id="bar"></div></section>
+<style>
+#ser{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+.g{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--mute)}.g div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.g i{display:block;background:var(--hue);border-radius:4px 4px 0 0}.g .p{background:repeating-linear-gradient(135deg,var(--hue) 0 3px,var(--bg) 3px 7px);border:1px solid var(--hue)}
+.x{display:flex;gap:6px;font-size:13px}.x span{flex:1;text-align:center}
+</style>
+<section><h2>Dengue y desnutrición aguda alcanzaron en 2024 su tasa más alta desde 2018</h2>
+<p class="m">Tasas nacionales. La barra rayada es 2025, dato preliminar que no se compara directamente con años cerrados.</p><div id="ser"></div></section>
+<style>#met{background:var(--soft)}#met>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px}</style>
+<section id="met"><h2>Cómo leer estos datos</h2><div>
+<div><h3>Magnitud no es prioridad</h3><p>El puntaje A mide solo el tamaño del problema. La prioridad Hanlon también exige gravedad (B), efectividad de la intervención (C) y criterios PEARL, que asigna el equipo técnico.</p></div>
+<div><h3>El método favorece puntajes altos</h3><p>Se compararon nueve formas de calcular A y se eligió la de promedio más alto en estos nueve municipios: tasa suavizada y deciles. Se aplica igual a todos los problemas.</p></div>
+<div><h3>Depende de la notificación</h3><p>Los eventos de SIVIGILA son casos notificados: una tasa baja puede significar menos enfermedad o menos acceso a servicios y menos notificación.</p></div>
+<div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Parto no institucional se mide por municipio de ocurrencia. La serie de dengue no incluye dengue grave.</p></div>
+</div></section>
+<footer class="m"><p>Fuentes: INS, SIVIGILA (cortes del 14 y 15 de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
+<script src="datos.js"></script>
+<script>{
+const D=window.DATOS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,u=a=>[...new Set(a)],nom=p=>e(p.n)+(p.pocos?' †':'');
+$('dep').innerHTML=op('','Todos')+u(D.municipios.map(m=>m.d)).map(d=>op(d,d)).join('');
+$('gru').innerHTML=op('','Todos')+u(D.problemas.map(p=>p.g)).map(g=>op(g,g)).join('');
+$('mun').innerHTML=D.municipios.map((m,i)=>op(i,m.n+', '+m.d)).join('');
+const cols=()=>D.municipios.map((m,i)=>i).filter(i=>!$('dep').value||D.municipios[i].d===$('dep').value);
+function orden(){const v=$('ord').value;$('ord').innerHTML=op('p','Promedio de los municipios visibles')+cols().map(i=>op(i,D.municipios[i].n)).join('');$('ord').value=v;if($('ord').selectedIndex<0)$('ord').value='p'}
+function calor(){const c=cols(),o=$('ord').value,prom=p=>c.reduce((s,i)=>s+p.a[i],0)/c.length,k=p=>o==='p'?prom(p):p.a[+o];
+const f=D.problemas.filter(p=>!$('gru').value||p.g===$('gru').value).sort((a,b)=>k(b)-k(a)||prom(b)-prom(a));
+$('calor').innerHTML='<thead><tr><th class="name">Problema</th>'+c.map(i=>`<th scope="col">${e(D.municipios[i].n)}</th>`).join('')+'<th scope="col">Promedio</th></tr></thead><tbody>'+f.map(p=>`<tr><th scope="row" class="name">${nom(p)}</th>`+c.map(i=>{const a=p.a[i];return`<td class="${a>6?'h':a<2?'z':''}" style="--a:${a}" title="${e(p.n)}, ${e(D.municipios[i].n)}: ${a} de 10">${a}</td>`}).join('')+`<td style="--a:0"><b>${n1(prom(p))}</b></td></tr>`).join('')+'</tbody>'}
+function perfil(){const i=+$('mun').value,m=D.municipios[i],s=D.problemas.filter(p=>p.a[i]>=8).sort((a,b)=>b.a[i]-a.a[i]||a.pocos-b.pocos);
+$('res').textContent=`${m.n} tiene ${s.length} de ${D.problemas.length} problemas con puntaje de 8 o más. Su promedio es ${n1(D.problemas.reduce((t,p)=>t+p.a[i],0)/D.problemas.length)}.`;
+$('bar').innerHTML=s.map(p=>`<div class="b"><span>${nom(p)}</span><i style="width:${p.a[i]*10}%"></i><b>${p.a[i]}</b></div>`).join('')}
+$('ser').innerHTML=D.series.map(s=>{const M=Math.max(...s.v.map(v=>v[1]));return`<div><h3>${e(s.n)}</h3><p class="m">Casos ${e(s.u)}</p><div class="g">${s.v.map(v=>`<div title="${v[0]}: ${n1(v[1])}${v[2]?' (preliminar)':''}">${Math.round(v[1])}<i class="${v[2]?'p':''}" style="height:${v[1]/M*88}%"></i></div>`).join('')}</div><div class="x">${s.v.map(v=>`<span>${v[0]}</span>`).join('')}</div></div>`}).join('');
+$('dep').onchange=()=>{orden();calor()};$('gru').onchange=$('ord').onchange=calor;$('mun').onchange=perfil;
+orden();calor();perfil();
+}</script></body></html>

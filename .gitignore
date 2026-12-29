@@ -1,0 +1,9 @@
+# Nunca subir microdatos, intermedios ni material interno
+data/
+logs/
+.venv/
+*.parquet
+*.xlsx
+*.xls
+*.docx
+*.zip
