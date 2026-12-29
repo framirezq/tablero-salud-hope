@@ -1,4 +1,4 @@
-# Tablero de vigilancia en salud pública
+# Tablero de vigilancia en salud Project HOPE
 
 Tablero estático con las tasas 2018–2025 de 36 problemas de salud en 1.122 municipios y áreas no municipalizadas de Colombia, el PiN y la severidad humanitaria, y una comparación de 9 municipios foco de Arauca, Cauca y Nariño (puntaje A del método Hanlon, 2024). No es un producto oficial del INS, el DANE ni el Ministerio de Salud.
 

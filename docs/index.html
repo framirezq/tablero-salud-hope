@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tablero de vigilancia en salud</title>
+<title>Tablero de vigilancia en salud Project HOPE</title>
 <meta name="claude:search" content="Tablero de salud pública de Colombia. Abre con un mapa por municipio que se colorea por problema de salud o necesidad humanitaria, con evolución animada por año. Permite elegir cualquier municipio y ver las tasas de 36 problemas de salud entre 2018 y 2025, comparadas con su departamento y el país, junto con el PiN y la severidad humanitaria. También ordena los municipios por problema y compara nueve municipios foco en un mapa de calor.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
@@ -42,7 +42,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hue);margin:0}
 @media(max-width:760px){#pan{grid-template-columns:minmax(0,1fr)}#ctl{display:contents}#lienzo{order:3}#ley,#sel,#aviso{order:4}#sel{order:3}#svg{height:auto;max-height:74vh;aspect-ratio:8000/10907}#pan{gap:16px}}
 </style>
 <header id="mapa">
-<h1>Tablero de vigilancia en salud</h1>
+<h1>Tablero de vigilancia en salud Project HOPE</h1>
 <p class="t">36 problemas de salud y necesidades humanitarias en los municipios de Colombia. Elige qué ver, mueve los años y toca un municipio para abrir su ficha.</p>
 <div id="pan">
 <div id="lienzo"><svg id="svg" role="img" aria-label="Mapa de Colombia por municipio" preserveAspectRatio="xMidYMid meet"><g id="gm"></g><rect id="caja" x="60" y="20" width="1130" height="1480"/><g id="gd"></g><g id="gf"></g><g id="gs"></g></svg><div id="tip" hidden></div></div>
