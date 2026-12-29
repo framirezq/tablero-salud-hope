@@ -4,6 +4,7 @@ Uso: python construir.py   (solo biblioteca estándar)
 Se detiene sin escribir nada si una validación falla.
 """
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -60,6 +61,13 @@ datos = {"municipios": [{"c": m["divipola"], "n": m["municipio"], "d": m["depart
          "humanitario": humanitario}
 (RAIZ / "docs" / "datos.js").write_text(
     "window.DATOS = " + json.dumps(datos, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+# Versión en el enlace a datos.js, para que el navegador no use datos viejos en caché
+pagina = RAIZ / "docs" / "index.html"
+version = hashlib.sha256((RAIZ / "docs" / "datos.js").read_bytes()).hexdigest()[:8]
+html, n = re.subn(r'src="datos\.js[^"]*"', f'src="datos.js?v={version}"', pagina.read_text(encoding="utf-8"))
+if n != 1:
+    raise SystemExit("index.html: no se encontró el enlace a datos.js")
+pagina.write_text(html, encoding="utf-8")
 print(f"Listo: {len(problemas)} problemas, {len(municipios)} municipios")
 for i, m in enumerate(municipios):
     print(f"  {m['municipio']}: promedio A {sum(p['a'][i] for p in problemas) / len(problemas):.1f}")

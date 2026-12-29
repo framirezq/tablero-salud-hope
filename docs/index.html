@@ -71,7 +71,7 @@ select{font:16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:
 <div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Parto no institucional se mide por municipio de ocurrencia. Dengue suma dengue y dengue grave.</p></div>
 </div></section>
 <footer class="m"><p>Fuentes: INS, SIVIGILA (cortes del 14 y 15 de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales; OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
-<script src="datos.js"></script>
+<script src="datos.js?v=6d4d0c5d"></script>
 <script>{
 const D=window.DATOS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,u=a=>[...new Set(a)],nom=p=>e(p.n)+(p.pocos?' †':'');
 $('dep').innerHTML=op('','Todos')+u(D.municipios.map(m=>m.d)).map(d=>op(d,d)).join('');
