@@ -147,11 +147,11 @@ for viejo in (docs / "p").glob("*.json"):
 for e in EV:
     if e in SIN_RANKING:
         continue
-    guardar(f"p/{e}.json", [tm[(c, e)][i24] for c in codigos])
+    guardar(f"p/{e}.json", [[tm[(c, e)][i] for c in codigos] for i in range(len(ANIOS))])  # [año][municipio]
 N = {"anios": ANIOS, "deptos": deptos, "municipios": filas,
      "eventos": [{"id": e, "n": NOMBRES[e], "g": grupos[e]["grupo"], "u": u.unidad_tasa[e],
                   "oc": u.lugar[e] == "ocurrencia", "rk": e not in SIN_RANKING, "nac": tn[(e,)]} for e in EV]}
-N["version"] = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(docs.glob("[dp]/*.json")))).hexdigest()[:8]
+N["version"] = hashlib.sha256(b"".join(f.read_bytes() for f in [*sorted(docs.glob("[dp]/*.json")), *docs.glob("mapa.json")])).hexdigest()[:8]
 (docs / "nacional.js").write_text("window.NAC = " + json.dumps(N, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace('],["', '],\n["') + ";\n",
                                   encoding="utf-8")
 sin = [f[1] for f in filas if f[3] is None]

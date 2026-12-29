@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tablero de vigilancia en salud</title>
-<meta name="claude:search" content="Tablero de salud pública de Colombia. Permite elegir cualquier municipio y ver las tasas de 36 problemas de salud entre 2018 y 2025, comparadas con su departamento y el país, junto con el PiN y la severidad humanitaria. También ordena los municipios por problema y compara nueve municipios foco en un mapa de calor.">
+<meta name="claude:search" content="Tablero de salud pública de Colombia. Abre con un mapa por municipio que se colorea por problema de salud o necesidad humanitaria, con evolución animada por año. Permite elegir cualquier municipio y ver las tasas de 36 problemas de salud entre 2018 y 2025, comparadas con su departamento y el país, junto con el PiN y la severidad humanitaria. También ordena los municipios por problema y compara nueve municipios foco en un mapa de calor.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170f16);--ink:light-dark(#1d1219,#f6ecf2);--mute:light-dark(#66545f,#bba8b3);--line:light-dark(#e2d8de,#3b2c37);--hue:light-dark(#7a1f4d,#ff9cc4);--soft:light-dark(#f7eef2,#23171f)}
@@ -24,24 +24,56 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#foco{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}#foco button{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}#foco button[aria-pressed=true]{background:var(--hue);color:var(--bg);border-color:var(--hue)}
+:root{--marca:light-dark(#00718f,#7fdcff);--oculto:light-dark(#c9c6c8,#5b5058);--nada:light-dark(#8d888b,#352a32)}
+#pan{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+#lienzo{position:relative}#svg{display:block;width:100%;height:min(82vh,860px);touch-action:manipulation}
+#svg path{stroke:var(--bg);stroke-width:.5px;vector-effect:non-scaling-stroke}#gm path{cursor:pointer;fill:var(--nada)}
+#gm .z{fill:var(--bg);stroke:var(--line)}#gm .s{fill:var(--oculto)}
+.k0{fill:color-mix(in oklab,var(--hue) 14%,var(--bg))}.k1{fill:color-mix(in oklab,var(--hue) 32%,var(--bg))}.k2{fill:color-mix(in oklab,var(--hue) 50%,var(--bg))}.k3{fill:color-mix(in oklab,var(--hue) 70%,var(--bg))}.k4{fill:var(--hue)}.k5{fill:color-mix(in oklab,var(--hue) 55%,light-dark(#1a0010,#fff))}
+#gm .k0{fill:color-mix(in oklab,var(--hue) 14%,var(--bg))}#gm .k1{fill:color-mix(in oklab,var(--hue) 32%,var(--bg))}#gm .k2{fill:color-mix(in oklab,var(--hue) 50%,var(--bg))}#gm .k3{fill:color-mix(in oklab,var(--hue) 70%,var(--bg))}#gm .k4{fill:var(--hue)}#gm .k5{fill:color-mix(in oklab,var(--hue) 55%,light-dark(#1a0010,#fff))}
+#gd,#gf,#gs,#caja{pointer-events:none}#caja{fill:none;stroke:var(--mute);stroke-width:1px;vector-effect:non-scaling-stroke}#svg #gd path{fill:none;stroke:var(--ink);stroke-width:.8px}#svg #gf path{fill:none;stroke:var(--marca);stroke-width:2px}#svg #gs path{fill:none;stroke:var(--ink);stroke-width:3px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:5px;font-size:14px;line-height:1.35;max-width:230px;z-index:2}#tip[hidden]{display:none}
+#ctl{display:grid;gap:14px}.an{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+#play{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;min-width:128px;padding:0 14px;border:0;border-radius:6px;background:var(--hue);color:var(--bg);cursor:pointer}#play:disabled{opacity:.4;cursor:default}
+input[type=range]{width:100%;height:44px;accent-color:var(--hue);margin:0}
+#grande{font:800 46px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}#ley{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}#ley li{display:flex;gap:9px;align-items:center}#ley svg{flex:none;width:26px;height:16px}#ley rect{stroke:var(--mute);stroke-width:1px}
+#ley .z{fill:var(--bg)}#ley .s{fill:var(--oculto)}#ley .x{fill:var(--nada)}#ley .fo{fill:none;stroke:var(--marca);stroke-width:4px}
+#sel{border-top:2px solid var(--ink);padding-top:12px}#sel p{margin:0 0 6px}#sel a{color:var(--hue);font-weight:600;display:inline-block;padding-block:10px}
+@media(max-width:760px){#pan{grid-template-columns:minmax(0,1fr)}#ctl{display:contents}#lienzo{order:3}#ley,#sel,#aviso{order:4}#sel{order:3}#svg{height:auto;max-height:74vh;aspect-ratio:8000/10907}#pan{gap:16px}}
+</style>
+<header id="mapa">
+<h1>Tablero de vigilancia en salud</h1>
+<p class="t">36 problemas de salud y necesidades humanitarias en los municipios de Colombia. Elige qué ver, mueve los años y toca un municipio para abrir su ficha.</p>
+<div id="pan">
+<div id="lienzo"><svg id="svg" role="img" aria-label="Mapa de Colombia por municipio" preserveAspectRatio="xMidYMid meet"><g id="gm"></g><rect id="caja" x="60" y="20" width="1130" height="1480"/><g id="gd"></g><g id="gf"></g><g id="gs"></g></svg><div id="tip" hidden></div></div>
+<div id="ctl">
+<label>Qué ver<select id="mq"></select></label>
+<label>Acercar a<select id="mz"></select></label>
+<div class="an"><span id="grande">2024</span><label>Año<input type="range" id="ma" min="0" max="7" step="1" value="6"></label><button type="button" id="play">Ver evolución</button><span id="mprel" class="m"></span></div>
+<p id="mres" class="m" style="margin:0"></p>
+<ul id="ley" aria-label="Leyenda"></ul>
+<div id="sel" aria-live="polite"></div>
+<p id="aviso" class="m" style="margin:0">San Andrés y Providencia aparecen ampliadas en un recuadro, fuera de su posición. Los municipios grandes y poco poblados llaman más la atención que las ciudades, aunque tengan menos casos. Intento de suicidio, VIH/SIDA y violencia de género no tienen mapa, para no estigmatizar. Nuevo Belén de Bajirá no tiene polígono propio: se ve dentro de Riosucio, Chocó, y su ficha está abajo. Límites del DANE (2018), simplificados: no sirven para definir linderos.</p>
+</div></div>
+</header>
+<style>
+#foco{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}#foco button{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}#foco button[aria-pressed=true]{background:var(--hue);color:var(--bg);border-color:var(--hue)}#tit{padding-top:4px}
 #kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 28px;padding-block:16px;border-block:2px solid var(--ink)}#kpi b{display:block;font:800 38px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif}#kpi span{font-size:14px;color:var(--mute)}
 #tabla{min-width:860px;table-layout:fixed}#tabla .name{width:250px}
 .s{display:flex;align-items:flex-end;justify-content:flex-end;gap:2px;height:30px}.s i{width:9px;background:var(--hue);border-radius:2px 2px 0 0;min-height:1px}.s .p{opacity:.5}.s .x{height:4px;background:none;border:1px solid var(--mute);border-radius:0}.s .n{height:0;min-height:0}
 #tabla .alto{color:var(--hue);font-weight:600}
 </style>
-<header>
-<h1>Tablero de vigilancia en salud</h1>
-<p class="t">Tasas de 36 problemas de salud en los municipios y áreas no municipalizadas de Colombia, 2018 a 2025. Elige un municipio y compáralo con su departamento y el país.</p>
+<section id="ficha">
+<h2>Ficha de un municipio</h2>
 <div class="f"><label>Departamento<select id="dep"></select></label><label>Municipio<select id="mun"></select></label></div>
 <div id="foco"><span class="m">Municipios foco:</span></div>
-<h2 id="tit"></h2>
+<h2 id="tit" tabindex="-1"></h2>
 <div id="kpi"></div>
 <div class="f"><label>Año<select id="anio"></select></label><label>Grupo de problemas<select id="gru"></select></label><label>Ordenar por<select id="ord"><option value="r">Veces la tasa nacional</option><option value="a">Puntaje A 2024</option><option value="n">Nombre del problema</option></select></label></div>
 <p id="est" class="m" aria-live="polite">Cargando datos…</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Problemas de salud del municipio"><table id="tabla" class="d"></table></div>
 <p class="m" style="margin-top:14px">«1 a 4 casos»: conteo suprimido por privacidad. «s. d.»: sin dato, o tasa departamental oculta porque revelaría un conteo suprimido. En la tendencia, un cuadro vacío es un año suprimido y la barra clara es 2025, preliminar. † Puntaje A con menos de 5 casos en 2024: refleja sobre todo la tasa del departamento. En municipios pequeños, pocos casos mueven mucho la tasa.</p>
-</header>
+</section>
 <style>
 #pdos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 48px}
 .g{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--mute)}.g div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
@@ -83,9 +115,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 <div><h3>Depende de la notificación</h3><p>Los eventos de SIVIGILA son casos notificados: una tasa baja puede significar menos enfermedad o menos acceso a servicios y menos notificación.</p></div>
 <div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Dengue suma dengue y dengue grave. Algunos eventos se miden por lugar de ocurrencia y no de residencia; se indica en cada uno.</p></div>
 </div></section>
-<footer class="m"><p>Fuentes: INS, SIVIGILA (descargas de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales; OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
+<footer class="m"><p>Fuentes: INS, SIVIGILA (descargas de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025), estadísticas vitales y Marco Geoestadístico Nacional 2018 (vía geo-colombia, John Guerra, licencia MIT; costa de San Andrés de geoBoundaries, CC BY 4.0); OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
 <script src="datos.js?v=59480917"></script>
-<script src="nacional.js?v=520408fc"></script>
+<script src="nacional.js?v=ae3e50d9"></script>
 <script>{
 const D=window.DATOS,N=window.NAC,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:'always'}),n0=x=>x.toLocaleString('es-CO',{useGrouping:'always'}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,cmp=(a,b)=>a.localeCompare(b,'es');
 const M=new Map(N.municipios.map((m,i)=>[m[0],{c:m[0],n:m[1],d:m[2],pp:m[3],p:m[4],pa:m[5],sf:m[6],ss:m[7],i}])),deps=Object.entries(N.deptos).sort((a,b)=>cmp(a[1],b[1])),caja={},V=N.version?'?v='+N.version:'';
@@ -100,7 +132,7 @@ $('foco').insertAdjacentHTML('beforeend',D.municipios.map(m=>`<button type="butt
 const celda=v=>v===-1?'1 a 4 casos':v===null||v===undefined?'s. d.':n1(v);
 function spark(t){const mx=Math.max(...t.map(v=>v>0?v:0),.0001);return`<span class="s" role="img" aria-label="${N.anios.map((a,i)=>a+': '+celda(t[i])).join('; ')}" title="${N.anios.map((a,i)=>a+': '+celda(t[i])).join('\n')}">${t.map((v,i)=>v===-1?'<i class="x"></i>':v===null?'<i class="n"></i>':`<i class="${i===ult?'p':''}" style="height:${v/mx*100}%"></i>`).join('')}</span>`}
 function listaMun(){$('mun').innerHTML=[...M.values()].filter(m=>m.d===$('dep').value).sort((a,b)=>cmp(a.n,b.n)).map(m=>op(m.c,m.n)).join('')}
-function elegir(c,url){if(!M.has(c))return;cod=c;const m=M.get(c);if($('dep').value!==m.d||!$('mun').options.length){$('dep').value=m.d;listaMun()}$('mun').value=c;if(url)history.replaceState(null,'','#m-'+c);ver()}
+function elegir(c,url){if(!M.has(c))return;cod=c;const m=M.get(c);if($('dep').value!==m.d||!$('mun').options.length){$('dep').value=m.d;listaMun()}$('mun').value=c;marcar();if(url)history.replaceState(null,'','#m-'+c);ver()}
 function kpi(m){const k=(b,t)=>`<div><b>${b}</b><span>${t}</span></div>`,nd='s. d.';
 $('tit').textContent=m.n+', '+N.deptos[m.d];
 $('kpi').innerHTML=k(m.pp===null?nd:n1(m.pp)+' %',m.p===0?'de la población con necesidades (PiN) en 2026. Un 0 no significa que no haya necesidades':'de la población con necesidades humanitarias (PiN) en 2026')+k(m.p===null?nd:n0(m.p),'personas con necesidades en 2026')+k(m.pa===null?nd:n1(m.pa)+' %','PiN en 2025')+k(m.ss===null?nd:m.ss+' de 5','severidad en salud 2026')+k(m.sf===null?nd:m.sf+' de 5','severidad final 2026');
@@ -116,7 +148,7 @@ $('tabla').innerHTML='<thead><tr><th scope="col" class="name">Problema</th>'+['T
 async function problema(){const i=+$('pro').value,v=N.eventos[i],yo=++turnoP,mx=Math.max(...v.nac.map(t=>t??0));
 $('puni').textContent='Unidad: '+v.u+(v.oc?', por lugar de ocurrencia.':', por lugar de residencia.');
 $('pser').innerHTML=`<div class="g">${v.nac.map((t,j)=>t===null?'<div>s. d.</div>':`<div title="${N.anios[j]}: ${n1(t)}">${t>=100?n0(Math.round(t)):n1(t)}<i class="${j===ult?'p':''}" style="height:${t/mx*86}%"></i></div>`).join('')}</div><div class="x">${N.anios.map(a=>`<span>${a}</span>`).join('')}</div>`;
-let t;try{t=await traer(`p/${v.id}.json`)}catch{if(yo===turnoP){$('rank').textContent='No se pudieron cargar los datos. Recarga la página.';$('rnota').textContent=''}return}
+let t;try{t=(await traer(`p/${v.id}.json`))[r24]}catch{if(yo===turnoP){$('rank').textContent='No se pudieron cargar los datos. Recarga la página.';$('rnota').textContent=''}return}
 if(yo!==turnoP)return;const dd=$('pdep').value,to=[...M.values()].filter(m=>!dd||m.d===dd),f=to.filter(m=>t[m.i]>0).sort((a,b)=>t[b.i]-t[a.i]).slice(0,12),top=f.length?t[f[0].i]:1;
 $('rank').innerHTML=f.map(m=>`<div class="b"><span>${e(m.n)}<small>${e(N.deptos[m.d])}</small></span><i style="width:${t[m.i]/top*100}%"></i><b>${n1(t[m.i])}</b></div>`).join('')||'<p>Ningún municipio tiene 5 casos o más en 2024.</p>';
 $('rnota').textContent=`${to.filter(m=>t[m.i]>0).length} de ${to.length} territorios tienen tasa publicable; ${to.filter(m=>t[m.i]===-1).length} tienen de 1 a 4 casos y no se ordenan. Una tasa alta en un municipio pequeño puede deberse a pocos casos.`}
@@ -127,6 +159,39 @@ $('hum').innerHTML='<thead><tr>'+['Territorio','PiN 2026, % de la población','P
 $('dep').onchange=()=>{listaMun();elegir($('mun').value,1)};$('mun').onchange=()=>elegir($('mun').value,1);
 $('foco').onclick=v=>{const b=v.target.closest('button');if(b)elegir(b.dataset.c,1)};
 $('anio').onchange=$('gru').onchange=$('ord').onchange=ver;$('pro').onchange=$('pdep').onchange=problema;
+/* Mapa */
+const NS='http://www.w3.org/2000/svg',quieto=matchMedia('(prefers-reduced-motion:reduce)'),FO=new Set(D.municipios.map(m=>m.c));
+const VEC=[.25,.5,1,2,5],LV=['Menos de 0,25 veces la nacional','0,25 a 0,5 veces','0,5 a 1 vez','1 a 2 veces la nacional','2 a 5 veces','5 veces o más'];
+const HU={pin:{n:'Personas con necesidades (PiN)',a:[2025,2026],v:(m,i)=>i?m.pp:m.pa,c:[10,20,40,60,80],l:['Menos de 10 % de la población','10 a 20 %','20 a 40 %','40 a 60 %','60 a 80 %','80 % o más'],z:'PiN 0 en el plan',f:x=>n1(x)+' % de la población'},
+ss:{n:'Severidad en salud',a:[2026],v:m=>m.ss,c:[2,3,4,5],l:['1, mínima','2','3','4','5, la más alta'],k:[0,1,3,4,5],f:x=>x+' de 5'},sf:{n:'Severidad final',a:[2026],v:m=>m.sf,c:[2,3,4,5],l:['1, mínima','2','3','4','5, la más alta'],k:[0,1,3,4,5],f:x=>x+' de 5'}};
+$('mq').innerHTML='<optgroup label="Problemas de salud">'+N.eventos.map((v,i)=>[v.n,i,v.rk]).filter(x=>x[2]).sort((a,b)=>cmp(a[0],b[0])).map(x=>op('e'+x[1],x[0])).join('')+'</optgroup><optgroup label="Contexto humanitario">'+Object.entries(HU).map(([k,h])=>op(k,h.n)).join('')+'</optgroup>';
+$('mq').value='e'+N.eventos.findIndex(v=>v.id==='dengue');$('mz').innerHTML=op('','Todo el país')+deps.map(d=>op(d[0],d[1])).join('');
+let geo=null,T=null,capa={},reloj=0,turnoM=0,vb=null,anim=0,pausa=false;
+const cl=(v,c)=>c.filter(k=>v>=k).length,ev=()=>$('mq').value[0]==='e'?N.eventos[+$('mq').value.slice(1)]:null,hu=()=>HU[$('mq').value];
+function dato(m){const y=+$('ma').value,v=ev();if(v){const t=T?.[y]?.[m.i],na=v.nac[y];if(t===undefined||t===null)return{k:'x',t:'Sin dato'};if(t===-1)return{k:'s',t:'1 a 4 casos'};if(t===0)return{k:'z',t:'Sin casos'};if(!na)return{k:'x',t:n1(t)};return{k:'k'+cl(t/na,VEC),r:t/na,t:n1(t)+' '+v.u,u:n1(t/na)+' veces la tasa nacional'}}
+const h=hu(),x=h.v(m,y);if(x===null)return{k:'x',t:'Sin dato'};if(x===0)return{k:'z',t:'PiN 0 en el plan'};const n=cl(x,h.c);return{k:'k'+(h.k?h.k[n]:n),t:h.f(x)}}
+function info(m){const d=dato(m);return`<b>${e(m.n)}</b>, ${e(N.deptos[m.d])}<br>${e(d.t)}${d.u?'<br>'+e(d.u):''}`}
+function pintar(){if(!geo)return;const v=ev(),y=+$('ma').value,an=v?N.anios[y]:hu().a[y];$('grande').textContent=an;$('ma').setAttribute('aria-valuetext',an);$('mprel').textContent=v&&y===ult?'Año preliminar: no se compara directamente con años cerrados.':'';
+const zz=$('mz').value;let al=0,su=0,ce=0,to=0;for(const m of M.values()){const d=dato(m);if(capa[m.c])capa[m.c].setAttribute('class',d.k);if(zz&&m.d!==zz)continue;to++;if(d.r>=2)al++;if(d.k==='s')su++;if(d.k==='z')ce++}
+const don=zz?'En '+N.deptos[zz]:'En el país';$('mres').textContent=v?(v.nac[y]===null?'Sin dato para este año.':`${don}, ${n0(al)} de ${n0(to)} territorios tienen el doble o más de la tasa nacional (${n1(v.nac[y])} ${v.u}${v.oc?', por lugar de ocurrencia':''}).`):$('mq').value==='pin'?`${don}, ${n0(ce)} de ${n0(to)} territorios tienen PiN 0. No significa que no haya necesidades.`:'Escala de severidad de OCHA, de 1 a 5. Plan 2026 revisado en octubre.';marcar()}
+function leyenda(){const h=hu(),q=c=>`<svg viewBox="0 0 26 16" aria-hidden="true"><rect width="26" height="16" class="${c}"/></svg>`,L=(h?h.l.map((t,i)=>['k'+(h.k?h.k[i]:i),t]):LV.map((t,i)=>['k'+i,t])).reverse();
+if(!h)L.push(['z','Sin casos'],['s','1 a 4 casos, dato oculto por privacidad']);else if(h.z)L.push(['z',h.z]);L.push(['x','Sin dato'],['fo','Municipio foco']);$('ley').innerHTML=L.map(([c,t])=>`<li>${q(c)}${t}</li>`).join('')}
+function marcar(){const m=M.get(cod);if(!geo)return;$('gs').innerHTML=geo.m[cod]?`<path d="${geo.m[cod]}"/>`:'';$('sel').innerHTML=`<p>${info(m)}</p>${geo.m[cod]?'':'<p class="m">Este territorio no tiene polígono propio en el mapa.</p>'}<a href="#tit" id="ir">Ver su ficha completa</a>`}
+function parar(){pausa=false;clearInterval(reloj);reloj=0;$('play').textContent='Ver evolución'}
+async function variable(){parar();const v=ev(),h=hu(),yo=++turnoM,r=$('ma');leyenda();
+if(v){let t;try{t=await traer(`p/${v.id}.json`)}catch{if(yo===turnoM)$('mres').textContent='No se pudieron cargar los datos del mapa. Recarga la página.';return}if(yo!==turnoM)return;T=t;const a0=v.nac.findIndex(x=>x!==null),era=r.max==='7'?+r.value:r24;r.min=a0;r.max=7;r.value=Math.max(a0,era);if($('pro').value!==$('mq').value.slice(1)){$('pro').value=$('mq').value.slice(1);problema()}}
+else{r.min=0;r.max=h.a.length-1;r.value=h.a.length-1}
+r.disabled=$('play').disabled=+r.min===+r.max;pintar()}
+function acercar(){const z=$('mz').value,c=z?geo.caja[z]:[0,0,geo.w,geo.h],p=z?Math.max(c[2]-c[0],c[3]-c[1])*.06:60,f=[c[0]-p,c[1]-p,c[2]-c[0]+2*p,c[3]-c[1]+2*p],i=vb||f,t0=performance.now(),D0=quieto.matches||!vb?0:450;cancelAnimationFrame(anim);
+const paso=t=>{const k=D0?Math.min(1,(t-t0)/D0):1,s=k*k*(3-2*k);vb=i.map((a,j)=>a+(f[j]-a)*s);$('svg').setAttribute('viewBox',vb.map(x=>x.toFixed(1)).join(' '));if(k<1)anim=requestAnimationFrame(paso)};paso(t0)}
+$('mq').onchange=variable;$('mz').onchange=()=>{if(geo){acercar();pintar()}};$('ma').oninput=()=>{parar();pintar()};
+$('play').onclick=()=>{if(reloj){parar();pausa=true;$('play').textContent='Continuar';return}const r=$('ma');if(!pausa||+r.value>=+r.max)r.value=r.min;pausa=false;pintar();$('play').textContent='Pausar';reloj=setInterval(()=>{r.value=+r.value+1;pintar();if(+r.value>=+r.max)parar()},1100)};
+const deEv=v=>v.target.closest?.('#gm path')?.dataset.c;
+$('svg').addEventListener('pointermove',v=>{const c=deEv(v),t=$('tip');if(!c||v.pointerType==='touch'){t.hidden=true;return}t.innerHTML=info(M.get(c));t.hidden=false;const b=$('lienzo').getBoundingClientRect(),x=v.clientX-b.left,y=v.clientY-b.top;t.style.left=Math.max(0,x+t.offsetWidth+18>b.width?x-t.offsetWidth-12:x+14)+'px';t.style.top=Math.max(0,y+t.offsetHeight+18>b.height?y-t.offsetHeight-12:y+14)+'px'});
+$('svg').addEventListener('pointerleave',()=>{$('tip').hidden=true});$('svg').addEventListener('click',v=>{const c=deEv(v);if(c)elegir(c,1)});
+$('sel').addEventListener('click',v=>{if(v.target.id==='ir'){v.preventDefault();$('tit').scrollIntoView({behavior:quieto.matches?'auto':'smooth'});$('tit').focus({preventScroll:true})}});
+traer('mapa.json').then(g=>{geo=g;const p=(c,d)=>{const x=document.createElementNS(NS,'path');x.setAttribute('d',d);if(c){x.dataset.c=c;capa[c]=x}return x};
+$('gm').append(...Object.entries(g.m).map(([c,d])=>p(c,d)));$('gd').append(...Object.values(g.d).map(d=>p('',d)));$('gf').append(...[...FO].map(c=>p('',g.m[c])));acercar();variable()}).catch(()=>{$('mres').textContent='No se pudo cargar el mapa. Recarga la página; las fichas de abajo siguen funcionando.'});
 const ruta=()=>{const h=/^#m-(\d{5})$/.exec(location.hash);return h&&M.has(h[1])?h[1]:null};
 addEventListener('hashchange',()=>{const c=ruta();if(c&&c!==cod)elegir(c)});
 calor();hum();elegir(ruta()||cod);problema();

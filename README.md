@@ -16,6 +16,8 @@ Con la carpeta local del proyecto: `python preparar_nacional.py "C:/ruta/vigilac
 
 Para probarlo en el computador: `python -m http.server -d docs` y abrir http://localhost:8000.
 
+El mapa (`docs/mapa.json`) solo se regenera si cambian los límites: ver las instrucciones en `preparar_mapa.py`.
+
 ## Actualizar los municipios foco
 
 1. Editar los CSV de `datos/`.
@@ -33,12 +35,13 @@ Para probarlo en el computador: `python -m http.server -d docs` y abrir http://l
 
 - Microdatos, conteos municipales de casos o muertes (los conteos de 1 a 4 se suprimen por la Ley 1581 de 2012).
 - La tasa suavizada municipal, porque permitiría deducir conteos suprimidos, y las tasas departamentales que permitan deducirlos por resta.
-- Un ranking de municipios por intento de suicidio, VIH/SIDA o violencia de género, porque puede estigmatizar.
+- Un mapa o ranking de municipios por intento de suicidio, VIH/SIDA o violencia de género, porque puede estigmatizar.
 - Entrevistas, guías y matrices internas de proyectos.
 - Ataques a la misión médica, acceso humanitario, víctimas de minas y presencia de organizaciones por municipio.
 
 ## Método y límites
 
+- Mapa: límites del DANE, Marco Geoestadístico Nacional 2018, simplificados. Nuevo Belén de Bajirá no tiene polígono propio y Mapiripana va unida a Barrancominas. Cada color compara la tasa del municipio con la nacional.
 - Puntaje A: tasa 2024 suavizada (bayesiano empírico de Marshall hacia el departamento), convertida en deciles entre municipios con tasa mayor que 0. Cero significa tasa 0.
 - **Sesgo declarado:** esa combinación se eligió entre nueve por dar el puntaje promedio más alto en los municipios foco. Se aplica igual a todos los problemas y municipios.
 - El puntaje A no es la prioridad: faltan gravedad (B), efectividad (C) y PEARL, que asigna el equipo técnico.
@@ -48,4 +51,4 @@ Para probarlo en el computador: `python -m http.server -d docs` y abrir http://l
 
 ## Fuentes
 
-INS (SIVIGILA, microdatos 2018–2025; cortes del 14 y 15 de diciembre de 2026) y DANE (proyecciones de población, actualización de julio de 2025; estadísticas vitales). OCHA y Equipo Humanitario de País (JIAF 2025 y 2026 revisado, vía HDX). Unidad para las Víctimas (RUV).
+INS (SIVIGILA, microdatos 2018–2025; cortes del 14 y 15 de diciembre de 2026) y DANE (proyecciones de población, actualización de julio de 2025; estadísticas vitales). OCHA y Equipo Humanitario de País (JIAF 2025 y 2026 revisado, vía HDX). Unidad para las Víctimas (RUV). Límites: DANE, MGN 2018, vía [@john-guerra/geo-colombia](https://www.npmjs.com/package/@john-guerra/geo-colombia) (MIT, © 2026 John Alexis Guerra Gómez); costa de San Andrés y Providencia de geoBoundaries (CC BY 4.0).
