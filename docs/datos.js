@@ -49,7 +49,7 @@ window.DATOS = {
  "problemas": [
   {
    "n": "Dengue",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - vectores",
    "pocos": false,
    "a": [
     9,
@@ -81,7 +81,7 @@ window.DATOS = {
   },
   {
    "n": "VIH/SIDA",
-   "g": "Infecciosas",
+   "g": "Transmisibles - ITS",
    "pocos": false,
    "a": [
     9,
@@ -97,7 +97,7 @@ window.DATOS = {
   },
   {
    "n": "Malaria",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - vectores",
    "pocos": false,
    "a": [
     8,
@@ -193,7 +193,7 @@ window.DATOS = {
   },
   {
    "n": "Lesiones por explosivos",
-   "g": "Salud mental y violencias",
+   "g": "Conflicto y lesiones",
    "pocos": false,
    "a": [
     2,
@@ -209,7 +209,7 @@ window.DATOS = {
   },
   {
    "n": "Accidente ofídico",
-   "g": "Vectores y zoonosis",
+   "g": "Lesiones",
    "pocos": false,
    "a": [
     10,
@@ -225,7 +225,7 @@ window.DATOS = {
   },
   {
    "n": "Leishmaniasis cutánea",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - vectores",
    "pocos": false,
    "a": [
     7,
@@ -241,7 +241,7 @@ window.DATOS = {
   },
   {
    "n": "Tuberculosis",
-   "g": "Infecciosas",
+   "g": "Transmisibles - crónicas",
    "pocos": false,
    "a": [
     10,
@@ -337,7 +337,7 @@ window.DATOS = {
   },
   {
    "n": "Fecundidad 10 a 14 años",
-   "g": "Materna y perinatal",
+   "g": "Salud sexual y reproductiva",
    "pocos": false,
    "a": [
     9,
@@ -369,7 +369,7 @@ window.DATOS = {
   },
   {
    "n": "Fecundidad 15 a 19 años",
-   "g": "Materna y perinatal",
+   "g": "Salud sexual y reproductiva",
    "pocos": false,
    "a": [
     10,
@@ -385,7 +385,7 @@ window.DATOS = {
   },
   {
    "n": "Intoxicación por plaguicidas",
-   "g": "Intoxicaciones",
+   "g": "Lesiones",
    "pocos": false,
    "a": [
     10,
@@ -401,7 +401,7 @@ window.DATOS = {
   },
   {
    "n": "Hepatitis B",
-   "g": "Infecciosas",
+   "g": "Transmisibles - ITS",
    "pocos": true,
    "a": [
     10,
@@ -417,7 +417,7 @@ window.DATOS = {
   },
   {
    "n": "Lepra",
-   "g": "Infecciosas",
+   "g": "Transmisibles - crónicas",
    "pocos": true,
    "a": [
     10,
@@ -449,7 +449,7 @@ window.DATOS = {
   },
   {
    "n": "Varicela",
-   "g": "Infecciosas",
+   "g": "Inmunoprevenibles",
    "pocos": false,
    "a": [
     9,
@@ -513,7 +513,7 @@ window.DATOS = {
   },
   {
    "n": "Agresiones por animales (rabia)",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - zoonosis",
    "pocos": false,
    "a": [
     6,
@@ -529,7 +529,7 @@ window.DATOS = {
   },
   {
    "n": "Parotiditis",
-   "g": "Infecciosas",
+   "g": "Inmunoprevenibles",
    "pocos": false,
    "a": [
     9,
@@ -545,7 +545,7 @@ window.DATOS = {
   },
   {
    "n": "Leptospirosis",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - zoonosis",
    "pocos": false,
    "a": [
     6,
@@ -561,7 +561,7 @@ window.DATOS = {
   },
   {
    "n": "Chagas",
-   "g": "Vectores y zoonosis",
+   "g": "Transmisibles - vectores",
    "pocos": true,
    "a": [
     10,
@@ -577,7 +577,7 @@ window.DATOS = {
   },
   {
    "n": "Intoxicación por medicamentos",
-   "g": "Intoxicaciones",
+   "g": "Lesiones",
    "pocos": false,
    "a": [
     6,
@@ -593,7 +593,7 @@ window.DATOS = {
   },
   {
    "n": "Hepatitis C",
-   "g": "Infecciosas",
+   "g": "Transmisibles - ITS",
    "pocos": true,
    "a": [
     1,
@@ -609,7 +609,7 @@ window.DATOS = {
   },
   {
    "n": "Tos ferina",
-   "g": "Infecciosas",
+   "g": "Inmunoprevenibles",
    "pocos": true,
    "a": [
     0,

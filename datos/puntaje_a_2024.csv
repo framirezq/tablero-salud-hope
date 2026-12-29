@@ -1,37 +1,37 @@
 problema,grupo,pocos_casos,81794,81591,81065,19455,19845,19573,19698,52612,52835
-Dengue,Vectores y zoonosis,0,9,9,8,9,7,7,9,2,6
+Dengue,Transmisibles - vectores,0,9,9,8,9,7,7,9,2,6
 Desnutrición aguda en menores de 5,Infancia,0,10,10,10,1,7,10,1,6,10
-VIH/SIDA,Infecciosas,0,9,9,8,4,6,8,9,1,10
-Malaria,Vectores y zoonosis,0,8,8,9,4,6,6,6,6,10
+VIH/SIDA,Transmisibles - ITS,0,9,9,8,4,6,8,9,1,10
+Malaria,Transmisibles - vectores,0,8,8,9,4,6,6,6,6,10
 Sífilis gestacional,Materna y perinatal,0,10,10,10,1,10,8,2,1,10
 Morbilidad materna extrema,Materna y perinatal,0,2,4,3,8,8,9,8,10,10
 Violencia de género e intrafamiliar,Salud mental y violencias,0,10,9,9,3,5,9,6,6,4
 Mortalidad materna,Materna y perinatal,1,1,1,1,9,9,9,9,10,10
 Mortalidad perinatal,Materna y perinatal,0,5,5,5,9,3,7,3,8,10
-Lesiones por explosivos,Salud mental y violencias,0,2,2,2,6,10,7,10,7,9
-Accidente ofídico,Vectores y zoonosis,0,10,10,10,3,3,2,3,7,6
-Leishmaniasis cutánea,Vectores y zoonosis,0,7,7,7,2,2,8,4,7,9
-Tuberculosis,Infecciosas,0,10,9,8,5,3,6,6,1,4
+Lesiones por explosivos,Conflicto y lesiones,0,2,2,2,6,10,7,10,7,9
+Accidente ofídico,Lesiones,0,10,10,10,3,3,2,3,7,6
+Leishmaniasis cutánea,Transmisibles - vectores,0,7,7,7,2,2,8,4,7,9
+Tuberculosis,Transmisibles - crónicas,0,10,9,8,5,3,6,6,1,4
 Mortalidad por IRA en menores de 5,Infancia,1,9,9,9,4,4,10,1,1,1
 Sífilis congénita,Materna y perinatal,1,10,10,10,1,1,1,1,1,4
 Intoxicación por psicoactivos,Salud mental y violencias,0,2,1,1,5,3,4,2,8,8
 Intento de suicidio,Salud mental y violencias,0,9,4,4,2,1,3,1,6,2
 Mortalidad por EDA en menores de 5,Infancia,1,0,0,0,7,7,7,7,1,1
-Fecundidad 10 a 14 años,Materna y perinatal,0,9,9,9,7,7,7,7,10,10
+Fecundidad 10 a 14 años,Salud sexual y reproductiva,0,9,9,9,7,7,7,7,10,10
 Parto no institucional,Materna y perinatal,0,10,7,9,9,5,6,6,10,5
-Fecundidad 15 a 19 años,Materna y perinatal,0,10,9,9,4,3,7,8,9,7
-Intoxicación por plaguicidas,Intoxicaciones,0,10,6,9,6,3,4,3,10,9
-Hepatitis B,Infecciosas,1,10,10,10,4,5,9,1,1,10
-Lepra,Infecciosas,1,10,10,10,10,4,10,2,1,1
+Fecundidad 15 a 19 años,Salud sexual y reproductiva,0,10,9,9,4,3,7,8,9,7
+Intoxicación por plaguicidas,Lesiones,0,10,6,9,6,3,4,3,10,9
+Hepatitis B,Transmisibles - ITS,1,10,10,10,4,5,9,1,1,10
+Lepra,Transmisibles - crónicas,1,10,10,10,10,4,10,2,1,1
 Anomalías congénitas,Materna y perinatal,0,4,4,5,7,9,8,7,9,5
-Varicela,Infecciosas,0,9,10,8,1,1,6,7,1,8
+Varicela,Inmunoprevenibles,0,9,10,8,1,1,6,7,1,8
 Bajo peso al nacer,Materna y perinatal,0,1,1,1,5,9,10,4,9,9
 Hipotiroidismo congénito,Materna y perinatal,0,8,8,8,4,5,3,2,5,5
 Prematurez,Materna y perinatal,0,1,3,1,4,9,5,3,10,10
-Agresiones por animales (rabia),Vectores y zoonosis,0,6,7,2,9,1,2,7,6,1
-Parotiditis,Infecciosas,0,9,7,5,1,1,3,4,3,7
-Leptospirosis,Vectores y zoonosis,0,6,6,6,3,5,3,3,1,1
-Chagas,Vectores y zoonosis,1,10,10,10,0,0,0,0,0,0
-Intoxicación por medicamentos,Intoxicaciones,0,6,6,6,1,1,1,2,2,1
-Hepatitis C,Infecciosas,1,1,1,1,3,3,3,3,3,3
-Tos ferina,Infecciosas,1,0,0,0,0,0,0,0,4,1
+Agresiones por animales (rabia),Transmisibles - zoonosis,0,6,7,2,9,1,2,7,6,1
+Parotiditis,Inmunoprevenibles,0,9,7,5,1,1,3,4,3,7
+Leptospirosis,Transmisibles - zoonosis,0,6,6,6,3,5,3,3,1,1
+Chagas,Transmisibles - vectores,1,10,10,10,0,0,0,0,0,0
+Intoxicación por medicamentos,Lesiones,0,6,6,6,1,1,1,2,2,1
+Hepatitis C,Transmisibles - ITS,1,1,1,1,3,3,3,3,3,3
+Tos ferina,Inmunoprevenibles,1,0,0,0,0,0,0,0,4,1

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tablero de vigilancia en salud</title>
-<meta name="claude:search" content="Tablero de salud pública de Colombia. Muestra en un mapa de calor la magnitud de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, con filtros por departamento y grupo, perfil por municipio, contexto humanitario (PiN, severidad y desplazamiento) y series nacionales de dengue y desnutrición aguda.">
+<meta name="claude:search" content="Tablero de salud pública de Colombia. Permite elegir cualquier municipio y ver las tasas de 36 problemas de salud entre 2018 y 2025, comparadas con su departamento y el país, junto con el PiN y la severidad humanitaria. También ordena los municipios por problema y compara nueve municipios foco en un mapa de calor.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170f16);--ink:light-dark(#1d1219,#f6ecf2);--mute:light-dark(#66545f,#bba8b3);--line:light-dark(#e2d8de,#3b2c37);--hue:light-dark(#7a1f4d,#ff9cc4);--soft:light-dark(#f7eef2,#23171f)}
@@ -11,84 +11,123 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument S
 section,header,footer{padding:32px max(4vw,16px)}section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
 h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;line-height:1.08;margin-block:0 10px;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:30px}h3{font-size:21px}
-p{margin-block:0 14px}.t{max-width:70ch;margin-inline:0}.m{color:var(--mute);font-size:14px}
+p{margin-block:0 14px}.t{max-width:70ch;margin-inline:0}header>.t,section>.t{margin-inline:auto;max-width:1240px}.m{color:var(--mute);font-size:14px}
 label{font-size:14px;font-weight:600;display:grid;gap:4px}
 select{font:16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 :focus-visible{outline:3px solid var(--hue);outline-offset:2px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-block:18px}
+.scroll{overflow-x:auto}.r{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.d th,.d td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}.d thead th{font-size:13px;line-height:1.25;vertical-align:bottom}
+.d th:first-child,.d td.w{text-align:left}.d small{display:block;font-weight:400;color:var(--mute);font-size:13px;line-height:1.3}
+@media(max-width:600px){.scroll .name{position:sticky;left:0;background:var(--bg);width:38vw}.r .name{background:var(--soft)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.scroll{overflow-x:auto}#calor{border-collapse:separate;border-spacing:2px;width:100%;min-width:860px;table-layout:fixed}
-#calor th{font-size:13px;font-weight:600;text-align:left;vertical-align:bottom;line-height:1.2;padding:4px}
-#calor thead th:not(:first-child){text-align:center}#calor .name{position:sticky;left:0;background:var(--bg);width:230px;font-size:14px}
-#calor td{text-align:center;height:30px;border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums;background:color-mix(in oklab,var(--hue) calc(var(--a)*10%),var(--bg))}
-#calor td.h{color:var(--bg)}#calor td.z{box-shadow:inset 0 0 0 1px var(--line)}
-.esc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.esc i{width:160px;height:12px;border-radius:3px;background:linear-gradient(90deg in oklab,var(--bg),var(--hue));border:1px solid var(--line)}
-@media(max-width:600px){#calor .name{width:36vw;font-size:13px}}
+#foco{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}#foco button{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}#foco button[aria-pressed=true]{background:var(--hue);color:var(--bg);border-color:var(--hue)}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 28px;padding-block:16px;border-block:2px solid var(--ink)}#kpi b{display:block;font:800 38px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif}#kpi span{font-size:14px;color:var(--mute)}
+#tabla{min-width:860px;table-layout:fixed}#tabla .name{width:250px}
+.s{display:flex;align-items:flex-end;justify-content:flex-end;gap:2px;height:30px}.s i{width:9px;background:var(--hue);border-radius:2px 2px 0 0;min-height:1px}.s .p{opacity:.5}.s .x{height:4px;background:none;border:1px solid var(--mute);border-radius:0}.s .n{height:0;min-height:0}
+#tabla .alto{color:var(--hue);font-weight:600}
 </style>
 <header>
-<h1>Tablero de vigilancia en salud: 36 problemas en 9 municipios</h1>
-<p class="t">Magnitud de cada problema en 2024, de 0 a 10, frente a los demás municipios del país. Un 10 ubica al municipio entre el 10 % con las tasas más altas, contando solo los que tienen tasa mayor que 0.</p>
-<div class="f"><label>Departamento<select id="dep"></select></label><label>Grupo de problemas<select id="gru"></select></label><label>Ordenar por<select id="ord"></select></label></div>
-<div class="esc"><span>0</span><i></i><span>10</span><span class="m">Puntaje A de Hanlon. † Pocos casos: refleja sobre todo la tasa del departamento.</span></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Puntajes por problema y municipio"><table id="calor"></table></div>
+<h1>Tablero de vigilancia en salud</h1>
+<p class="t">Tasas de 36 problemas de salud en los municipios y áreas no municipalizadas de Colombia, 2018 a 2025. Elige un municipio y compáralo con su departamento y el país.</p>
+<div class="f"><label>Departamento<select id="dep"></select></label><label>Municipio<select id="mun"></select></label></div>
+<div id="foco"><span class="m">Municipios foco:</span></div>
+<h2 id="tit"></h2>
+<div id="kpi"></div>
+<div class="f"><label>Año<select id="anio"></select></label><label>Grupo de problemas<select id="gru"></select></label><label>Ordenar por<select id="ord"><option value="r">Veces la tasa nacional</option><option value="a">Puntaje A 2024</option><option value="n">Nombre del problema</option></select></label></div>
+<p id="est" class="m" aria-live="polite">Cargando datos…</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Problemas de salud del municipio"><table id="tabla" class="d"></table></div>
+<p class="m" style="margin-top:14px">«1 a 4 casos»: conteo suprimido por privacidad. «s. d.»: sin dato, o tasa departamental oculta porque revelaría un conteo suprimido. En la tendencia, un cuadro vacío es un año suprimido y la barra clara es 2025, preliminar. † Puntaje A con menos de 5 casos en 2024: refleja sobre todo la tasa del departamento. En municipios pequeños, pocos casos mueven mucho la tasa.</p>
 </header>
 <style>
-#perfil{background:var(--soft)}#bar{display:grid;gap:8px;margin-top:16px}
-.b{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:15px}.b i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--hue)}.b b{font-variant-numeric:tabular-nums}
-@media(max-width:600px){.b{grid-template-columns:minmax(0,1fr) 32vw 24px}}
-</style>
-<section id="perfil"><h2>Perfil de un municipio</h2>
-<div class="f" style="grid-template-columns:minmax(0,320px)"><label>Municipio<select id="mun"></select></label></div>
-<p id="res" class="t" aria-live="polite"></p><div id="bar"></div></section>
-<style>
-#hum{border-collapse:collapse;width:100%;min-width:820px;font-variant-numeric:tabular-nums}
-#hum th,#hum td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}#hum thead th{font-size:13px;line-height:1.25;vertical-align:bottom}
-#hum th:first-child,#hum td.w{text-align:left}#hum tr.r{background:var(--soft)}#hum .w{width:32%}
-#hum .w div{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center}#hum .w i{display:block;height:16px;background:var(--hue);border-radius:0 4px 4px 0}
-.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px;margin-top:20px}
-</style>
-<section id="humanitario"><h2>Tres de cada cuatro personas necesitan ayuda humanitaria en Puerto Rondón y Tumaco</h2>
-<p class="t">Personas con necesidades (PiN) y severidad de 1 a 5 según OCHA, plan 2026 revisado en octubre. Es contexto: no entra en el puntaje A.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Contexto humanitario por municipio"><table id="hum"></table></div>
-<div class="n"><p class="m">‡ Villa Rica quedó con PiN 0 en el plan 2026, con severidad final 2. No significa que no haya necesidades: en 2025 tenía 11,1 %.</p>
-<p class="m">El PiN de Colombia en 2026 incluye 1,2 millones de personas por el terremoto de agosto. El cambio frente a 2025 no muestra la tendencia del conflicto.</p>
-<p class="m">En departamentos y país, la severidad es un promedio ponderado. Desplazamiento: víctimas registradas en el RUV según lugar de ocurrencia.</p></div></section>
-<style>
-#ser{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+#pdos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 48px}
 .g{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--mute)}.g div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
 .g i{display:block;background:var(--hue);border-radius:4px 4px 0 0}.g .p{background:repeating-linear-gradient(135deg,var(--hue) 0 3px,var(--bg) 3px 7px);border:1px solid var(--hue)}
 .x{display:flex;gap:6px;font-size:13px}.x span{flex:1;text-align:center}
+#rank{display:grid;gap:7px}.b{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:15px;line-height:1.25}.b small{display:block;color:var(--mute);font-size:13px}.b i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--hue)}.b b{text-align:right;font-variant-numeric:tabular-nums}
 </style>
-<section><h2>Dengue y desnutrición aguda alcanzaron en 2024 su tasa más alta desde 2018</h2>
-<p class="m">Tasas nacionales. La barra rayada es 2025, dato preliminar que no se compara directamente con años cerrados.</p><div id="ser"></div></section>
-<style>#met{background:var(--soft)}#met>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px}</style>
-<section id="met"><h2>Cómo leer estos datos</h2><div>
+<section class="r" id="problema"><h2>Un problema en todo el país</h2>
+<div class="f"><label>Problema<select id="pro"></select></label><label>Municipios de<select id="pdep"></select></label></div>
+<p id="puni" class="m"></p>
+<p class="m">Intento de suicidio, VIH/SIDA y violencia de género no se ordenan entre municipios, para no estigmatizar. Sus tasas están en la ficha de cada municipio.</p>
+<div id="pdos"><div><h3>Tasa nacional por año</h3><div id="pser"></div><p class="m" style="margin-top:8px">La barra rayada es 2025, preliminar: no se compara directamente con años cerrados.</p></div>
+<div><h3>Tasas más altas en 2024</h3><div id="rank"></div><p id="rnota" class="m" style="margin-top:10px"></p></div></div></section>
+<style>
+#calor{border-collapse:separate;border-spacing:2px;min-width:860px;table-layout:fixed}
+#calor th{font-size:13px;font-weight:600;text-align:left;vertical-align:bottom;line-height:1.2;padding:4px}
+#calor thead th:not(:first-child){text-align:center}#calor .name{width:230px;font-size:14px}
+#calor td{text-align:center;height:30px;border-radius:3px;font-size:14px;background:color-mix(in oklab,var(--hue) calc(var(--a)*10%),var(--bg))}
+#calor td.h{color:var(--bg)}#calor td.z{box-shadow:inset 0 0 0 1px var(--line)}
+.esc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}.esc i{width:160px;height:12px;border-radius:3px;background:linear-gradient(90deg in oklab,var(--bg),var(--hue));border:1px solid var(--line)}
+#hum{min-width:820px}#hum tr.r th,#hum tr.r td{background:var(--soft)}#hum .w{width:32%}
+#hum .w div{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center}#hum .w i{display:block;height:16px;background:var(--hue);border-radius:0 4px 4px 0}
+.n3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px;margin-top:20px}
+</style>
+<section id="foco9"><h2>Magnitud en los nueve municipios foco</h2>
+<p class="t">Puntaje A de Hanlon en 2024, de 0 a 10. Un 10 ubica al municipio entre el 10 % con las tasas más altas del país, contando solo los que tienen tasa mayor que 0.</p>
+<div class="esc"><span>0</span><i></i><span>10</span><span class="m">† Problema con pocos casos: refleja sobre todo la tasa del departamento.</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Puntaje A por problema y municipio foco"><table id="calor"></table></div></section>
+<section id="humanitario"><h2>Tres de cada cuatro personas necesitan ayuda humanitaria en Puerto Rondón y Tumaco</h2>
+<p class="t">Personas con necesidades (PiN) y severidad de 1 a 5 según OCHA, plan 2026 revisado en octubre. Es contexto: no entra en el puntaje A.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Contexto humanitario de los municipios foco"><table id="hum" class="d"></table></div>
+<div class="n3"><p class="m">‡ Villa Rica quedó con PiN 0 en el plan 2026, con severidad final 2. No significa que no haya necesidades: en 2025 tenía 11,1 %.</p>
+<p class="m">El PiN de Colombia en 2026 incluye 1,2 millones de personas por el terremoto de agosto. El cambio frente a 2025 no muestra la tendencia del conflicto.</p>
+<p class="m">En departamentos y país, la severidad es un promedio ponderado. Desplazamiento: víctimas registradas en el RUV según lugar de ocurrencia.</p></div></section>
+<style>#met>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px}</style>
+<section id="met" class="r"><h2>Cómo leer estos datos</h2><div>
 <div><h3>Magnitud no es prioridad</h3><p>El puntaje A mide solo el tamaño del problema. La prioridad Hanlon también exige gravedad (B), efectividad de la intervención (C) y criterios PEARL, que asigna el equipo técnico.</p></div>
-<div><h3>El método favorece puntajes altos</h3><p>Se compararon nueve formas de calcular A y se eligió la de promedio más alto en estos nueve municipios: tasa suavizada y deciles. Se aplica igual a todos los problemas.</p></div>
+<div><h3>El puntaje A se eligió para los municipios foco</h3><p>Se compararon nueve formas de calcularlo y se eligió la de promedio más alto en esos nueve municipios: tasa suavizada y deciles. Se aplica igual a todo el país. Para comparar municipios, mira primero las tasas.</p></div>
 <div><h3>Depende de la notificación</h3><p>Los eventos de SIVIGILA son casos notificados: una tasa baja puede significar menos enfermedad o menos acceso a servicios y menos notificación.</p></div>
-<div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Parto no institucional se mide por municipio de ocurrencia. Dengue suma dengue y dengue grave.</p></div>
+<div><h3>Definiciones propias</h3><p>Mortalidad materna incluye muertes tempranas, tardías y coincidentes, por lo que supera la razón del INS. Dengue suma dengue y dengue grave. Algunos eventos se miden por lugar de ocurrencia y no de residencia; se indica en cada uno.</p></div>
 </div></section>
-<footer class="m"><p>Fuentes: INS, SIVIGILA (cortes del 14 y 15 de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales; OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
-<script src="datos.js?v=6d4d0c5d"></script>
+<footer class="m"><p>Fuentes: INS, SIVIGILA (descargas de diciembre de 2026); DANE, proyecciones de población (actualización de julio de 2025) y estadísticas vitales; OCHA y Equipo Humanitario de País, JIAF 2025 y 2026 revisado, vía HDX; Unidad para las Víctimas, RUV. Cálculos propios; no es un producto oficial de estas entidades. No se publican conteos municipales de casos ni de muertes.</p></footer>
+<script src="datos.js?v=59480917"></script>
+<script src="nacional.js?v=520408fc"></script>
 <script>{
-const D=window.DATOS,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,u=a=>[...new Set(a)],nom=p=>e(p.n)+(p.pocos?' †':'');
-$('dep').innerHTML=op('','Todos')+u(D.municipios.map(m=>m.d)).map(d=>op(d,d)).join('');
-$('gru').innerHTML=op('','Todos')+u(D.problemas.map(p=>p.g)).map(g=>op(g,g)).join('');
-$('mun').innerHTML=D.municipios.map((m,i)=>op(i,m.n+', '+m.d)).join('');
-const cols=()=>D.municipios.map((m,i)=>i).filter(i=>!$('dep').value||D.municipios[i].d===$('dep').value);
-function orden(){const v=$('ord').value;$('ord').innerHTML=op('p','Promedio de los municipios visibles')+cols().map(i=>op(i,D.municipios[i].n)).join('');$('ord').value=v;if($('ord').selectedIndex<0)$('ord').value='p'}
-function calor(){const c=cols(),o=$('ord').value,prom=p=>c.reduce((s,i)=>s+p.a[i],0)/c.length,k=p=>o==='p'?prom(p):p.a[+o];
-const f=D.problemas.filter(p=>!$('gru').value||p.g===$('gru').value).sort((a,b)=>k(b)-k(a)||prom(b)-prom(a));
-$('calor').innerHTML='<thead><tr><th class="name">Problema</th>'+c.map(i=>`<th scope="col">${e(D.municipios[i].n)}</th>`).join('')+'<th scope="col">Promedio</th></tr></thead><tbody>'+f.map(p=>`<tr><th scope="row" class="name">${nom(p)}</th>`+c.map(i=>{const a=p.a[i];return`<td class="${a>6?'h':a<2?'z':''}" style="--a:${a}" title="${e(p.n)}, ${e(D.municipios[i].n)}: ${a} de 10">${a}</td>`}).join('')+`<td style="--a:0"><b>${n1(prom(p))}</b></td></tr>`).join('')+'</tbody>'}
-function perfil(){const i=+$('mun').value,m=D.municipios[i],s=D.problemas.filter(p=>p.a[i]>=8).sort((a,b)=>b.a[i]-a.a[i]||a.pocos-b.pocos);
-$('res').textContent=`${m.n} tiene ${s.length} de ${D.problemas.length} problemas con puntaje de 8 o más. Su promedio es ${n1(D.problemas.reduce((t,p)=>t+p.a[i],0)/D.problemas.length)}.`;
-$('bar').innerHTML=s.map(p=>`<div class="b"><span>${nom(p)}</span><i style="width:${p.a[i]*10}%"></i><b>${p.a[i]}</b></div>`).join('')}
-function hum(){const c=new Set(cols().map(i=>D.municipios[i].c)),ds=new Set(cols().map(i=>D.municipios[i].d)),es=x=>x.toLocaleString('es-CO',{useGrouping:'always'}),N=D.municipios.length,
-f=[...D.humanitario.slice(0,N).filter(h=>c.has(h.c)).sort((a,b)=>b.pin_pct_2026-a.pin_pct_2026),...D.humanitario.slice(N).filter(h=>ds.has(h.n)||h.n==='Colombia').map(h=>({...h,r:1}))];
-$('hum').innerHTML='<thead><tr>'+['Territorio','PiN 2026, % de la población','PiN 2025, %','PiN 2026, personas','Severidad final 2026','Severidad en salud 2026','Desplazamiento 2024 por 100.000 hab.'].map(t=>`<th scope="col">${t}</th>`).join('')+'</tr></thead><tbody>'+f.map(h=>`<tr class="${h.r?'r':''}"><th scope="row">${e(h.n)}${h.pin_2026===0?' ‡':''}</th><td class="w"><div><span><i style="width:${h.pin_pct_2026}%"></i></span><b>${n1(h.pin_pct_2026)} %</b></div></td><td>${n1(h.pin_pct_2025)}</td><td>${es(h.pin_2026)}</td><td>${h.r?n1(h.severidad_final_2026):h.severidad_final_2026}</td><td>${h.r?n1(h.severidad_salud_2026):h.severidad_salud_2026}</td><td>${es(h.desplazamiento_tasa_2024)}</td></tr>`).join('')+'</tbody>'}
-$('ser').innerHTML=D.series.map(s=>{const M=Math.max(...s.v.map(v=>v[1]));return`<div><h3>${e(s.n)}</h3><p class="m">Casos ${e(s.u)}</p><div class="g">${s.v.map(v=>`<div title="${v[0]}: ${n1(v[1])}${v[2]?' (preliminar)':''}">${Math.round(v[1])}<i class="${v[2]?'p':''}" style="height:${v[1]/M*88}%"></i></div>`).join('')}</div><div class="x">${s.v.map(v=>`<span>${v[0]}</span>`).join('')}</div></div>`}).join('');
-$('dep').onchange=()=>{orden();calor();hum()};$('gru').onchange=$('ord').onchange=calor;$('mun').onchange=perfil;
-orden();calor();perfil();hum();
+const D=window.DATOS,N=window.NAC,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=x=>x.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:'always'}),n0=x=>x.toLocaleString('es-CO',{useGrouping:'always'}),op=(v,t)=>`<option value="${e(v)}">${e(t)}</option>`,cmp=(a,b)=>a.localeCompare(b,'es');
+const M=new Map(N.municipios.map((m,i)=>[m[0],{c:m[0],n:m[1],d:m[2],pp:m[3],p:m[4],pa:m[5],sf:m[6],ss:m[7],i}])),deps=Object.entries(N.deptos).sort((a,b)=>cmp(a[1],b[1])),caja={},V=N.version?'?v='+N.version:'';
+const traer=u=>caja[u]??=fetch(u+V).then(r=>r.ok?r:fetch(u)).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(x=>{delete caja[u];throw x});
+let cod='81794',turno=0,turnoP=0;
+const yi=()=>+$('anio').value,ult=N.anios.length-1,r24=N.anios.indexOf(2024);
+$('dep').innerHTML=deps.map(d=>op(d[0],d[1])).join('');$('pdep').innerHTML=op('','Todo el país')+$('dep').innerHTML;
+$('anio').innerHTML=N.anios.map((a,i)=>op(i,a+(i===ult?' (preliminar)':''))).reverse().join('');$('anio').value=r24;
+$('gru').innerHTML=op('','Todos')+[...new Set(N.eventos.map(v=>v.g))].sort(cmp).map(g=>op(g,g)).join('');
+$('pro').innerHTML=N.eventos.map((v,i)=>[v.n,i,v.rk]).filter(x=>x[2]).sort((a,b)=>cmp(a[0],b[0])).map(x=>op(x[1],x[0])).join('');$('pro').value=N.eventos.findIndex(v=>v.id==='dengue');
+$('foco').insertAdjacentHTML('beforeend',D.municipios.map(m=>`<button type="button" data-c="${e(m.c)}">${e(m.n)}</button>`).join(''));
+const celda=v=>v===-1?'1 a 4 casos':v===null||v===undefined?'s. d.':n1(v);
+function spark(t){const mx=Math.max(...t.map(v=>v>0?v:0),.0001);return`<span class="s" role="img" aria-label="${N.anios.map((a,i)=>a+': '+celda(t[i])).join('; ')}" title="${N.anios.map((a,i)=>a+': '+celda(t[i])).join('\n')}">${t.map((v,i)=>v===-1?'<i class="x"></i>':v===null?'<i class="n"></i>':`<i class="${i===ult?'p':''}" style="height:${v/mx*100}%"></i>`).join('')}</span>`}
+function listaMun(){$('mun').innerHTML=[...M.values()].filter(m=>m.d===$('dep').value).sort((a,b)=>cmp(a.n,b.n)).map(m=>op(m.c,m.n)).join('')}
+function elegir(c,url){if(!M.has(c))return;cod=c;const m=M.get(c);if($('dep').value!==m.d||!$('mun').options.length){$('dep').value=m.d;listaMun()}$('mun').value=c;if(url)history.replaceState(null,'','#m-'+c);ver()}
+function kpi(m){const k=(b,t)=>`<div><b>${b}</b><span>${t}</span></div>`,nd='s. d.';
+$('tit').textContent=m.n+', '+N.deptos[m.d];
+$('kpi').innerHTML=k(m.pp===null?nd:n1(m.pp)+' %',m.p===0?'de la población con necesidades (PiN) en 2026. Un 0 no significa que no haya necesidades':'de la población con necesidades humanitarias (PiN) en 2026')+k(m.p===null?nd:n0(m.p),'personas con necesidades en 2026')+k(m.pa===null?nd:n1(m.pa)+' %','PiN en 2025')+k(m.ss===null?nd:m.ss+' de 5','severidad en salud 2026')+k(m.sf===null?nd:m.sf+' de 5','severidad final 2026');
+document.querySelectorAll('#foco button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===m.c))}
+async function ver(){const m=M.get(cod),y=yi(),yo=++turno;kpi(m);let d;
+try{d=await traer(`d/${m.d}.json`)}catch{if(yo===turno){$('est').textContent='No se pudieron cargar los datos de este municipio. Recarga la página para intentarlo de nuevo.';$('tabla').innerHTML=''}return}
+if(yo!==turno)return;const x=d.mun[m.c],o=$('ord').value;
+const f=N.eventos.map((v,i)=>{const t=x.t[i],val=t[y],na=v.nac[y];return{v,t,val,na,de:d.dep[i]?.[y],a:x.a[i],q:t[r24]===-1||t[r24]===0,r:val===-1||val===null||!na?null:val/na}}).filter(z=>!$('gru').value||z.v.g===$('gru').value)
+.sort((p,q)=>o==='n'?cmp(p.v.n,q.v.n):o==='a'?(q.a??-1)-(p.a??-1)||cmp(p.v.n,q.v.n):(q.r??-1)-(p.r??-1)||cmp(p.v.n,q.v.n));
+const alt=f.filter(z=>z.r>=2).length,su=f.filter(z=>z.val===-1).length;
+$('est').textContent=`En ${N.anios[y]}, ${alt} de ${f.length} problemas tienen al menos el doble de la tasa nacional. ${su} tienen de 1 a 4 casos y no muestran tasa.${y===ult?' Año preliminar.':''}`;
+$('tabla').innerHTML='<thead><tr><th scope="col" class="name">Problema</th>'+['Tasa '+N.anios[y],'Veces la nacional',N.deptos[m.d],'Colombia','Tendencia 2018–2025','Puntaje A 2024'].map(h=>`<th scope="col">${e(h)}</th>`).join('')+'</tr></thead><tbody>'+f.map(z=>`<tr><th scope="row" class="name">${e(z.v.n)}<small>${e(z.v.u)}${z.v.oc?', por lugar de ocurrencia':''}</small></th><td>${celda(z.val)}</td><td class="${z.r>=2?'alto':''}">${z.r===null?'–':n1(z.r)}</td><td>${celda(z.de)}</td><td>${celda(z.na)}</td><td>${spark(z.t)}</td><td>${z.a===null?'s. d.':z.a+(z.q?' †':'')}</td></tr>`).join('')+'</tbody>'}
+async function problema(){const i=+$('pro').value,v=N.eventos[i],yo=++turnoP,mx=Math.max(...v.nac.map(t=>t??0));
+$('puni').textContent='Unidad: '+v.u+(v.oc?', por lugar de ocurrencia.':', por lugar de residencia.');
+$('pser').innerHTML=`<div class="g">${v.nac.map((t,j)=>t===null?'<div>s. d.</div>':`<div title="${N.anios[j]}: ${n1(t)}">${t>=100?n0(Math.round(t)):n1(t)}<i class="${j===ult?'p':''}" style="height:${t/mx*86}%"></i></div>`).join('')}</div><div class="x">${N.anios.map(a=>`<span>${a}</span>`).join('')}</div>`;
+let t;try{t=await traer(`p/${v.id}.json`)}catch{if(yo===turnoP){$('rank').textContent='No se pudieron cargar los datos. Recarga la página.';$('rnota').textContent=''}return}
+if(yo!==turnoP)return;const dd=$('pdep').value,to=[...M.values()].filter(m=>!dd||m.d===dd),f=to.filter(m=>t[m.i]>0).sort((a,b)=>t[b.i]-t[a.i]).slice(0,12),top=f.length?t[f[0].i]:1;
+$('rank').innerHTML=f.map(m=>`<div class="b"><span>${e(m.n)}<small>${e(N.deptos[m.d])}</small></span><i style="width:${t[m.i]/top*100}%"></i><b>${n1(t[m.i])}</b></div>`).join('')||'<p>Ningún municipio tiene 5 casos o más en 2024.</p>';
+$('rnota').textContent=`${to.filter(m=>t[m.i]>0).length} de ${to.length} territorios tienen tasa publicable; ${to.filter(m=>t[m.i]===-1).length} tienen de 1 a 4 casos y no se ordenan. Una tasa alta en un municipio pequeño puede deberse a pocos casos.`}
+function calor(){const pr=p=>p.a.reduce((s,x)=>s+x,0)/p.a.length;
+$('calor').innerHTML='<thead><tr><th class="name">Problema</th>'+D.municipios.map(m=>`<th scope="col">${e(m.n)}</th>`).join('')+'<th scope="col">Promedio</th></tr></thead><tbody>'+[...D.problemas].sort((a,b)=>pr(b)-pr(a)).map(p=>`<tr><th scope="row" class="name">${e(p.n)}${p.pocos?' †':''}</th>`+p.a.map((a,i)=>`<td class="${a>6?'h':a<2?'z':''}" style="--a:${a}" title="${e(p.n)}, ${e(D.municipios[i].n)}: ${a} de 10">${a}</td>`).join('')+`<td style="--a:0"><b>${n1(pr(p))}</b></td></tr>`).join('')+'</tbody>'}
+function hum(){const k=D.municipios.length,f=[...D.humanitario.slice(0,k).sort((a,b)=>b.pin_pct_2026-a.pin_pct_2026),...D.humanitario.slice(k).map(h=>({...h,r:1}))];
+$('hum').innerHTML='<thead><tr>'+['Territorio','PiN 2026, % de la población','PiN 2025, %','PiN 2026, personas','Severidad final 2026','Severidad en salud 2026','Desplazamiento 2024 por 100.000 hab.'].map((t,i)=>`<th scope="col" class="${i?'':'name'}">${t}</th>`).join('')+'</tr></thead><tbody>'+f.map(h=>`<tr class="${h.r?'r':''}"><th scope="row" class="name">${e(h.n)}${h.pin_2026===0?' ‡':''}</th><td class="w"><div><span><i style="width:${h.pin_pct_2026}%"></i></span><b>${n1(h.pin_pct_2026)} %</b></div></td><td>${n1(h.pin_pct_2025)}</td><td>${n0(h.pin_2026)}</td><td>${h.r?n1(h.severidad_final_2026):h.severidad_final_2026}</td><td>${h.r?n1(h.severidad_salud_2026):h.severidad_salud_2026}</td><td>${n0(h.desplazamiento_tasa_2024)}</td></tr>`).join('')+'</tbody>'}
+$('dep').onchange=()=>{listaMun();elegir($('mun').value,1)};$('mun').onchange=()=>elegir($('mun').value,1);
+$('foco').onclick=v=>{const b=v.target.closest('button');if(b)elegir(b.dataset.c,1)};
+$('anio').onchange=$('gru').onchange=$('ord').onchange=ver;$('pro').onchange=$('pdep').onchange=problema;
+const ruta=()=>{const h=/^#m-(\d{5})$/.exec(location.hash);return h&&M.has(h[1])?h[1]:null};
+addEventListener('hashchange',()=>{const c=ruta();if(c&&c!==cod)elegir(c)});
+calor();hum();elegir(ruta()||cod);problema();
 }</script></body></html>

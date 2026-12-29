@@ -1,6 +1,6 @@
 # Tablero de vigilancia en salud pública
 
-Tablero estático con la magnitud (puntaje A del método Hanlon) de 36 problemas de salud en 9 municipios de Arauca, Cauca y Nariño, año 2024, y dos series nacionales 2018–2025. No es un producto oficial del INS, el DANE ni el Ministerio de Salud.
+Tablero estático con las tasas 2018–2025 de 36 problemas de salud en 1.122 municipios y áreas no municipalizadas de Colombia, el PiN y la severidad humanitaria, y una comparación de 9 municipios foco de Arauca, Cauca y Nariño (puntaje A del método Hanlon, 2024). No es un producto oficial del INS, el DANE ni el Ministerio de Salud.
 
 ## Publicarlo en GitHub Pages
 
@@ -10,7 +10,13 @@ Tablero estático con la magnitud (puntaje A del método Hanlon) de 36 problemas
 
 El sitio de Pages es público en internet, y el repositorio también si se crea como público. Revise los datos antes de subirlos: el historial de Git conserva lo que se borre después.
 
-## Actualizar los datos
+## Actualizar los datos nacionales
+
+Con la carpeta local del proyecto: `python preparar_nacional.py "C:/ruta/vigilacia salud"` (requiere pandas, pyarrow y pyyaml). Genera `docs/nacional.js`, `docs/d/` (un archivo por departamento) y `docs/p/` (uno por problema). En ellos, -1 es un conteo suprimido de 1 a 4 y `null` es sin dato.
+
+Para probarlo en el computador: `python -m http.server -d docs` y abrir http://localhost:8000.
+
+## Actualizar los municipios foco
 
 1. Editar los CSV de `datos/`.
 2. Ejecutar `python construir.py`. Valida y regenera `docs/datos.js`; se detiene si algo no cumple.
@@ -26,6 +32,8 @@ El sitio de Pages es público en internet, y el repositorio también si se crea 
 ## Qué no se publica aquí
 
 - Microdatos, conteos municipales de casos o muertes (los conteos de 1 a 4 se suprimen por la Ley 1581 de 2012).
+- La tasa suavizada municipal, porque permitiría deducir conteos suprimidos, y las tasas departamentales que permitan deducirlos por resta.
+- Un ranking de municipios por intento de suicidio, VIH/SIDA o violencia de género, porque puede estigmatizar.
 - Entrevistas, guías y matrices internas de proyectos.
 - Ataques a la misión médica, acceso humanitario, víctimas de minas y presencia de organizaciones por municipio.
 
